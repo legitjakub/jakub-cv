@@ -62,7 +62,13 @@
     </url>
     <url>
         <loc>https://jhrncir.eu/shopify-poptavka/</loc>
-        <lastmod>2026-07-18</lastmod>
+        <lastmod>2026-12-27</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://jhrncir.eu/shopify-enquiry/</loc>
+        <lastmod>2026-12-27</lastmod>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
     </url>

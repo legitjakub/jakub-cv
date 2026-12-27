@@ -1,6 +1,8 @@
 (() => {
   const page = document.querySelector('.shopify-conversion-page, .shopify-inquiry-page');
   if (!page) return;
+  const en = document.documentElement.lang === 'en';
+  const tr = (cs, english) => (en ? english : cs);
 
   const track = (event, details = {}) => {
     const payload = { event, ...details };
@@ -236,16 +238,17 @@
     const summary = form.elements.namedItem('diagnostic_summary');
     let formStarted = false;
 
-    if (projectType && params.get('typ')) projectType.value = params.get('typ');
-    if (source) source.value = params.get('zdroj') || form.dataset.formContext || 'web';
+    const wantedType = params.get('typ') || params.get('type');
+    if (projectType && wantedType) projectType.value = wantedType;
+    if (source) source.value = params.get('zdroj') || params.get('source') || form.dataset.formContext || 'web';
     if (summary) summary.value = params.get('souhrn') || '';
 
     const emailDraft = () => {
       const data = new FormData(form);
       const labels = {
-        name: 'Jméno', email: 'E-mail', company: 'Firma nebo značka', store_url: 'URL e-shopu', platform: 'Současná platforma',
-        project_type: 'Typ projektu', timing: 'Požadovaný termín', budget: 'Rámcový rozpočet', message: 'Popis projektu',
-        source: 'Zdroj poptávky', diagnostic_summary: 'Souhrn diagnostiky'
+        name: tr('Jméno', 'Name'), email: tr('E-mail', 'Email'), company: tr('Firma nebo značka', 'Company or brand'), store_url: tr('URL e-shopu', 'Store URL'), platform: tr('Současná platforma', 'Current platform'),
+        project_type: tr('Typ projektu', 'Project type'), timing: tr('Požadovaný termín', 'Timeline'), budget: tr('Rámcový rozpočet', 'Budget range'), message: tr('Popis projektu', 'Project description'),
+        source: tr('Zdroj poptávky', 'Enquiry source'), diagnostic_summary: tr('Souhrn diagnostiky', 'Diagnostic summary')
       };
       return [...data.entries()]
         .filter(([key, value]) => key !== '_gotcha' && String(value).trim())
@@ -262,14 +265,14 @@
       const draft = emailDraft();
       try {
         await navigator.clipboard.writeText(draft);
-        status.textContent = 'Text je zkopírovaný. Vložte ho do e-mailu pro jakub.hrncir24@gmail.com a odešlete.';
+        status.textContent = tr('Text je zkopírovaný. Vložte ho do e-mailu pro jakub.hrncir24@gmail.com a odešlete.', 'The text is copied. Paste it into an email to jakub.hrncir24@gmail.com and send it.');
       } catch {
         const fallback = form.querySelector('[data-copy-fallback]');
         fallback.parentElement.hidden = false;
         fallback.value = draft;
         fallback.focus();
         fallback.select();
-        status.textContent = 'Zkopírujte označený text a odešlete ho e-mailem na jakub.hrncir24@gmail.com.';
+        status.textContent = tr('Zkopírujte označený text a odešlete ho e-mailem na jakub.hrncir24@gmail.com.', 'Copy the selected text and email it to jakub.hrncir24@gmail.com.');
       }
       status.className = 'form-status';
     });
@@ -290,7 +293,7 @@
       event.preventDefault();
       if (!form.reportValidity()) {
         if (status) {
-          status.textContent = 'Doplňte prosím povinná pole.';
+          status.textContent = tr('Doplňte prosím povinná pole.', 'Please fill in the required fields.');
           status.className = 'form-status is-error';
         }
         return;
@@ -302,7 +305,7 @@
       const endpoint = form.dataset.formspreeEndpoint;
       if (submit) submit.disabled = true;
       if (status) {
-        status.textContent = 'Připravuji odeslání…';
+        status.textContent = tr('Připravuji odeslání…', 'Preparing your enquiry…');
         status.className = 'form-status';
       }
       track('form_submit_attempt', { source: data.get('source') || 'web' });
@@ -317,13 +320,13 @@
           if (!response.ok) throw new Error('Form service rejected the request');
           form.reset();
           if (status) {
-            status.textContent = 'Děkuji. Poptávka byla odeslána a ozvu se s dalším postupem.';
+            status.textContent = tr('Děkuji. Poptávka byla odeslána a ozvu se s dalším postupem.', 'Thank you. Your enquiry was sent and I will reply with the next step.');
             status.className = 'form-status is-success';
           }
           track('form_complete', { source: data.get('source') || 'web' });
         } catch {
           if (status) {
-            status.textContent = 'Odeslání se nepodařilo. Použijte prosím přímý e-mail uvedený vedle formuláře.';
+            status.textContent = tr('Odeslání se nepodařilo. Použijte prosím přímý e-mail uvedený vedle formuláře.', 'Sending failed. Please use the direct email address next to the form.');
             status.className = 'form-status is-error';
           }
           track('form_error', { source: data.get('source') || 'web' });
@@ -334,9 +337,9 @@
       }
 
       const body = emailDraft();
-      const subject = `Shopify poptávka – ${data.get('company') || data.get('name')}`;
+      const subject = `${tr('Shopify poptávka', 'Shopify enquiry')} – ${data.get('company') || data.get('name')}`;
       if (status) {
-        status.textContent = 'Otevírám připravený e-mail. Poptávka zatím není odeslaná — odešlete ji ve své poště. Pokud se e-mail neotevře, zkopírujte text tlačítkem pod formulářem.';
+        status.textContent = tr('Otevírám připravený e-mail. Poptávka zatím není odeslaná — odešlete ji ve své poště. Pokud se e-mail neotevře, zkopírujte text tlačítkem pod formulářem.', 'Opening the prepared email. Your enquiry is not sent yet: please send it from your mail app. If no email opens, copy the text with the button below the form.');
         status.className = 'form-status';
       }
       track('form_mailto_fallback', { source: data.get('source') || 'web' });

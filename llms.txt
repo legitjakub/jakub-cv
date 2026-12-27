@@ -11,7 +11,7 @@ Clients and teams worked with include Posedla, Facederma, Bohemian Coffee House,
 - [Shopify Plus: kdy se vyplatí a kolik stojí](https://jhrncir.eu/shopify-plus/): when Plus pays off, published pricing, migration
 - [Shopify Plus: when it pays off and what it costs](https://jhrncir.eu/shopify-plus/en/)
 - [Agentic commerce na Shopify](https://jhrncir.eu/agentic-commerce/): how AI agents shop on Shopify (Shopify Catalog, Agentic Storefronts, MCP, UCP, WebMCP), channel availability for Czech and EU stores as of November 2026, and how to prepare a store for AI agents ([EN](https://jhrncir.eu/agentic-commerce/en/))
-- [Poptávka](https://jhrncir.eu/shopify-poptavka/): project inquiry form (Czech)
+- [Poptávka](https://jhrncir.eu/shopify-poptavka/): project inquiry form (Czech) ([EN](https://jhrncir.eu/shopify-enquiry/))
 
 ## Case studies
 

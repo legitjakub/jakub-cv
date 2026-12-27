@@ -119,3 +119,22 @@ body.agentic-page .ac-hero h1 em { color:var(--commerce); }
 .case-molecules-new.case-page :is(.tour-browser,.phone-row .shot-zoom,.phone-clip) { border-color:rgba(0,0,0,.08); box-shadow:0 1px 2px rgba(30,20,50,.12),0 28px 56px -30px rgba(40,25,70,.45); }
 .case-page .tour-bar span { border-radius:999px; }
 .case-page .tour-play { border:0; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(255,255,255,.16); }
+
+/* ── Enquiry page: copy and button on the left, the steps beside them ── */
+.shopify-inquiry-page .inquiry-page-hero h1 { font-size:clamp(44px,6.2vw,92px); line-height:1.02; letter-spacing:-.055em; text-wrap:balance; }
+.shopify-inquiry-page .inquiry-copy h2 { line-height:1.04; letter-spacing:-.05em; }
+.shopify-inquiry-page .inquiry-page-hero p { color:#b4b6ad; font-size:17px; line-height:1.65; }
+.shopify-inquiry-page .inquiry-copy>p { color:#a9aba2; font-size:16px; line-height:1.65; }
+.shopify-inquiry-page .inquiry-jump { justify-self:start; width:fit-content; min-height:52px; margin-top:0; }
+.shopify-inquiry-page .inquiry-expectation span { color:#a4a69e; font-size:15px; }
+.shopify-inquiry-page .project-form label { font-size:14px; }
+.shopify-inquiry-page .form-submit-row p { color:#a4a69e; font-size:14px; font-weight:400; line-height:1.6; }
+.shopify-inquiry-page .form-submit-row button { gap:16px; white-space:nowrap; }
+.shopify-inquiry-page .project-form :is(input,textarea)::placeholder { color:#8f918a; opacity:1; }
+@media (min-width:900px) {
+  .shopify-inquiry-page .inquiry-page-hero { grid-template-columns:minmax(0,7fr) minmax(0,5fr); grid-template-rows:auto auto; column-gap:clamp(40px,7vw,112px); row-gap:32px; align-items:start; }
+  .shopify-inquiry-page .inquiry-page-hero>div { grid-area:1/1; }
+  .shopify-inquiry-page .inquiry-jump { grid-area:2/1; }
+  .shopify-inquiry-page .inquiry-page-steps { grid-area:1/2/3/3; align-self:end; width:100%; }
+}
+@media (max-width:899px) { .shopify-inquiry-page .inquiry-page-hero { gap:32px; } }

@@ -30,7 +30,7 @@
       { items: [
         ['/shopify-plus/en/', 'Shopify Plus', 'When it pays off and what it costs', 'po-plus', 'Example: Posedla', 'Plus with several markets, B2B and an ERP connection.'],
         ['/agentic-commerce/en/', 'Agentic commerce', 'Selling through AI agents', S + 'tile-agentic-en.webp', 'Guide', 'Which AI channels can sell your products and what to prepare.'],
-        ['mailto:jakub.hrncir24@gmail.com?subject=Shopify%20project', 'Start a project', 'Describe what you need', S + 'tile-contact.webp', 'Jakub Hrnčíř', 'Send a short brief. I reply with questions and a realistic next step.'],
+        ['/shopify-enquiry/?source=mega-menu', 'Start a project', 'Describe what you need', S + 'tile-contact.webp', 'Jakub Hrnčíř', 'Send a short brief. I reply with questions and a realistic next step.'],
       ] },
     ] },
     guide: { title: 'Blog', all: ['/shopify-guide/', 'All articles'], featured: '/shopify-guide/shopify-ai-agent-optimization/', cols: [
