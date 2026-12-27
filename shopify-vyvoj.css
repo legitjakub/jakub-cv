@@ -193,7 +193,7 @@
 .flow-action span { font-size:18px; }
 
 .conversion-references { border-top:0; }
-.conversion-references .work-reference { min-height:650px; }
+.conversion-references .work-reference { min-height:0; }
 
 .conversion-guide { border-top:1px solid rgba(var(--commerce-rgb),.14); }
 
@@ -279,7 +279,6 @@
 .form-status { min-height:20px; color:#a9aaa4; font:600 13px/1.5 "Manrope",sans-serif; }
 .form-status.is-error { color:#ff998c; }
 .form-status.is-success { color:var(--commerce); }
-.shopify-conversion-page>footer nav { display:flex; gap:28px; }
 .shopify-conversion-page>footer nav a:hover { color:var(--commerce); }
 
 .shopify-inquiry-page { background:#090b0a; }
@@ -308,7 +307,6 @@
 .inquiry-page-steps span { color:var(--commerce); font:600 13px "Manrope",sans-serif; }
 .inquiry-page-steps strong { font-size:19px; letter-spacing:-.035em; }
 .inquiry-page-form { border-top:0; }
-.shopify-inquiry-page>footer nav { display:flex; gap:28px; }
 .shopify-inquiry-page>footer nav a:hover { color:var(--commerce); }
 
 :focus-visible { outline:2px solid var(--commerce); outline-offset:4px; }
@@ -391,12 +389,10 @@
   .form-submit-row { display:grid; gap:20px; }
   .form-submit-row button { width:100%; min-width:0; }
   .shopify-conversion-page>footer { align-items:flex-start; padding-top:34px; padding-bottom:34px; }
-  .shopify-conversion-page>footer nav { flex-direction:column; gap:12px; }
   .inquiry-page-hero { min-height:auto; padding-top:125px; padding-bottom:62px; }
   .inquiry-page-hero h1 { font-size:clamp(48px,14vw,68px); }
   .inquiry-page-hero p { font-size:13.5px; }
   .shopify-inquiry-page>footer { align-items:flex-start; padding-top:34px; padding-bottom:34px; }
-  .shopify-inquiry-page>footer nav { flex-direction:column; gap:12px; }
 }
 
 @media (max-width:380px) {
@@ -474,7 +470,6 @@
   .conversion-case { padding-top:clamp(68px,7vw,98px); padding-bottom:clamp(68px,7vw,98px); }
   .collaboration-steps { margin-top:68px; }
   .flow-action { margin-top:54px; }
-  .conversion-references .work-reference { min-height:590px; }
   .diagnostic-stage { min-height:440px; }
 }
 
