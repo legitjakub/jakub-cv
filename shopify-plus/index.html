@@ -107,7 +107,7 @@
             "name": "Shopify Plus: kdy se vyplatí a kolik stojí (2026)",
             "description": "Kdy dává Shopify Plus smysl pro český e-shop a kdy ne. Reálná cena, co Plus v roce 2026 skutečně přidává, průběh migrace a reference.",
             "inLanguage": "cs",
-            "dateModified": "2026-11-07",
+            "dateModified": "2026-12-27",
             "about": {
               "@id": "https://jhrncir.eu/shopify-plus/#service"
             },
@@ -169,10 +169,18 @@
             "mainEntity": [
               {
                 "@type": "Question",
+                "name": "Co je Shopify Plus?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Shopify Plus je nejvyšší tarif Shopify pro větší a složitější obchody. Běží na stejné platformě a ve stejné administraci jako nižší tarify. Liší se tím, co dovolí: vlastní aplikace se Shopify Functions, úpravy kroků v pokladně, deset obchodů pod jednou smlouvou, neomezené B2B katalogy a vyšší limity API."
+                }
+              },
+              {
+                "@type": "Question",
                 "name": "Od jakého obratu se Shopify Plus vyplatí?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Obrat sám o sobě není rozhodující kritérium. Jednou z přímo porovnatelných položek je poplatek za externí platební bránu: Plus účtuje 0,2 %, Advanced 0,6 %. Rozdíl se vyrovná zhruba tam, kde by úspora na poplatcích přesáhla rozdíl v ceně tarifu. Jinak o Plus rozhoduje, jestli potřebujete jeho funkce."
+                  "text": "Jen na poplatcích zhruba od 490 000 € měsíčně placených kartou přes externí bránu, nebo od 650 000 € přes Shopify Payments. Je to můj výpočet pro český obchod: Plus při roční smlouvě stojí asi o 1 960 € měsíčně víc než Advanced a ušetří 0,4 procentního bodu na externí bráně nebo 0,3 na Shopify Payments. Pod touto hranicí o Plus rozhodují jen funkce. Proměnný poplatek Shopify může hranici ještě posunout výš."
                 }
               },
               {
@@ -196,7 +204,7 @@
                 "name": "B2B je nově i na nižších tarifech. Proč tedy Plus?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Od 2. dubna 2026 jsou firemní profily, až tři katalogy, množstevní ceny a platební podmínky na Basic, Grow, Advanced a Plus. Plus přidává neomezený počet katalogů, přiřazení katalogu konkrétní firmě nebo pobočce, zálohy a částečné platby. Pokud vám tři katalogy stačí, Plus kvůli B2B nepotřebujete."
+                  "text": "Od 2. dubna 2026 mají Basic, Grow a Advanced firemní profily, množstevní ceny, splatnost faktur a tři aktivní přiřazení katalogů. Plus tento limit ruší a přidává katalog pro jednu firmu nebo pobočku, zálohy, částečné platby a platbu za jednotlivé zásilky. Pokud vám tři přiřazení stačí, Plus kvůli B2B nepotřebujete."
                 }
               },
               {
@@ -212,7 +220,15 @@
                 "name": "Přijdeme migrací o pozice ve vyhledávání?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Při migraci mohou pozice i návštěvnost kolísat, i když jsou přesměrování správně. Riziko snižuje mapa URL, zachování důležitého obsahu, správné canonical a indexace a kontrola interních odkazů. Po spuštění sledujte Search Console, chyby a návštěvnost. Zachování pozic ani přesnou dobu návratu nelze zaručit. Při přesunu zákazníků z jiné platformy je také potřeba vyřešit obnovení hesel."
+                  "text": "Při migraci mohou pozice i návštěvnost kolísat, i když jsou přesměrování správně. Riziko snižuje mapa URL, zachování důležitého obsahu, správné canonical a kontrola interních odkazů. Po spuštění sledujte Search Console. Zachování pozic ani přesnou dobu návratu nelze zaručit. Postup při přesunu webu popisuje Google."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Zůstanou zákazníkům po migraci hesla?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ne, hesla se mezi platformami přenést nedají. Současné zákaznické účty Shopify je ale ani nepotřebují: zákazník zadá e-mail a přihlásí se jednorázovým kódem. Aktivační e-mail vyžadují jen starší účty typu legacy."
                 }
               }
             ]
@@ -320,7 +336,7 @@
             <ul>
               <li>Potřebujete <strong>vlastní aplikaci se Shopify Functions</strong> – validaci košíku, skrývání dopravy či plateb podle podmínek nebo netriviální slevovou logiku. Na nižších tarifech to obejít nejde.</li>
               <li>Chcete <strong>druhý obchod</strong> pro další zemi, značku nebo velkoobchodní kanál.</li>
-              <li>V B2B narážíte na <strong>limit tří katalogů</strong>, potřebujete ceny přiřazené konkrétní firmě, zálohy nebo částečné platby.</li>
+              <li>V&nbsp;B2B narážíte na <strong>limit tří aktivních přiřazení katalogů</strong> nebo potřebujete ceny pro jednu konkrétní firmu, zálohy či částečné platby.</li>
               <li>Integrace na <strong>ERP, PIM nebo sklad</strong> naráží na limity API.</li>
               <li>Provozujete <strong>víc prodejen nebo skladů</strong>, než pokrývají nižší tarify.</li>
               <li>Platíte <strong>externí platební bránu</strong> a poplatek 0,6 % je u vašeho objemu citelný.</li>
@@ -331,7 +347,7 @@
             <ul>
               <li>Máte <strong>jeden obchod, jeden trh</strong> a standardní pokladnu. Advanced tohle pokryje.</li>
               <li>Řešíte <strong>nepořádek v datech</strong>, obsahu nebo mobilní verzi. Vyšší tarif tyto problémy nevyřeší, jen zdraží.</li>
-              <li>B2B vám pokryjí <strong>tři katalogy</strong> a základní firemní profily – ty jsou od dubna 2026 na Basic, Grow a Advanced i Plus.</li>
+              <li>B2B vám pokryjí <strong>tři přiřazení katalogů</strong>, firemní profily a&nbsp;splatnost faktur. Tarify Basic, Grow a&nbsp;Advanced je mají od dubna 2026.</li>
               <li>Chcete Plus kvůli <strong>dojmu a prestiži</strong>. Zákazník tarif nepozná.</li>
               <li>Nemáte <strong>kapacitu ty funkce využít</strong>. Plus je infrastruktura; výsledky dělá až obchod, který na ní postavíte.</li>
             </ul>
@@ -353,24 +369,27 @@
               <tr><th scope="row">Checkout UI extensions</th><td>Děkovací stránka a stav objednávky, kromě Starter</td><td class="col-plus">Navíc kroky s kontaktními údaji, dopravou a platbou</td></tr>
               <tr><th scope="row">Vlastní aplikace s Functions</th><td>Nelze</td><td class="col-plus">Ano – vlastní aplikace obsahující Functions</td></tr>
               <tr><th scope="row">Počet obchodů</th><td>Jeden</td><td class="col-plus">Hlavní obchod a 9 expansion stores</td></tr>
-              <tr><th scope="row">B2B katalogy</th><td>Až 3</td><td class="col-plus">Neomezeně, s přiřazením firmě či pobočce</td></tr>
-              <tr><th scope="row">B2B platby</th><td>Platební podmínky, uložené karty</td><td class="col-plus">Navíc zálohy a částečné platby</td></tr>
+              <tr><th scope="row">B2B katalogy</th><td>3 aktivní přiřazení k&nbsp;B2B trhům</td><td class="col-plus">Neomezeně, i&nbsp;pro jednu firmu nebo pobočku</td></tr>
+              <tr><th scope="row">B2B platby</th><td>Platební podmínky, uložené karty</td><td class="col-plus">Navíc zálohy, částečné platby a&nbsp;platba za zásilku</td></tr>
+              <tr><th scope="row">Prodej do zahraničí</th><td>Neomezeně trhů; úpravy šablony podle trhu od Grow</td><td class="col-plus">Navíc bloky v&nbsp;pokladně podle trhu a&nbsp;více firem v&nbsp;jednom obchodě</td></tr>
               <tr><th scope="row">Limity API</th><td>100 bodů/s, na Advanced 200</td><td class="col-plus">1 000 bodů/s</td></tr>
               <tr><th scope="row">Skladové lokace</th><td>10</td><td class="col-plus">Až 200</td></tr>
               <tr><th scope="row">Externí platební brána</th><td>0,6 % na Advanced</td><td class="col-plus">0,2 %</td></tr>
+              <tr><th scope="row">Platby kartou přes Shopify Payments</th><td>1,6&nbsp;% na Advanced</td><td class="col-plus">1,3&nbsp;%</td></tr>
+              <tr><th scope="row">Kamenná prodejna</th><td>POS Pro se platí za každou prodejnu</td><td class="col-plus">POS Pro pro 20 prodejen v&nbsp;ceně</td></tr>
               <tr><th scope="row">Uživatelské účty</th><td>Omezený počet</td><td class="col-plus">Bez omezení</td></tr>
               <tr><th scope="row">Podpora</th><td>Standardní</td><td class="col-plus">Prioritní 24/7</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="plus-sources reveal">Zdroje: <a href="https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/plans-features/shopify-plus-plan" rel="noopener" target="_blank">tarif Shopify Plus</a> · <a href="https://help.shopify.com/en/manual/b2b/getting-started/plan-features" rel="noopener" target="_blank">B2B podle tarifů</a> · <a href="https://shopify.dev/docs/apps/build/apis/graphql-admin/rate-limits" rel="noopener" target="_blank">limity GraphQL Admin API</a> · <a href="https://shopify.dev/docs/apps/build/functions" rel="noopener" target="_blank">Shopify Functions</a> · <a href="https://www.shopify.com/plus/pricing" rel="noopener" target="_blank">ceník Plus</a>. Ověřeno 7. 11. 2026. · <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" rel="noopener">Google Search Central: přesun webu</a></p>
+        <p class="plus-sources reveal">Zdroje: <a href="https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/plans-features/shopify-plus-plan" rel="noopener" target="_blank">tarif Shopify Plus</a> · <a href="https://help.shopify.com/en/manual/b2b/getting-started/plan-features" rel="noopener" target="_blank">B2B podle tarifů</a> · <a href="https://shopify.dev/docs/apps/build/apis/graphql-admin/rate-limits" rel="noopener" target="_blank">limity GraphQL Admin API</a> · <a href="https://shopify.dev/docs/apps/build/functions" rel="noopener" target="_blank">Shopify Functions</a> · <a href="https://www.shopify.com/plus/pricing" rel="noopener" target="_blank">ceník Plus</a>. Ověřeno 27. 12. 2026.</p>
         <p class="plus-caveat reveal" style="margin-top:22px;max-width:820px;">Shopify Flow, Markets a základní B2B fungují i na nižších tarifech. U&nbsp;pokladny záleží na tom, kde přesně úpravu chcete: rozšíření kroků s kontaktními údaji, dopravou a platbou vyžadují Plus; rozšíření děkovací stránky a stavu objednávky nikoliv, s výjimkou Starter. Před výběrem tarifu ověřte <a href="https://shopify.dev/docs/apps/build/checkout/technologies" rel="noopener">přehled technologií Shopify</a>.</p>
       </section>
 
       <section id="cena" class="solution-paths section-pad" aria-labelledby="cena-title">
         <header class="solution-paths-head reveal">
           <div><span class="work-index">Náklady</span><h2 id="cena-title">Kolik Plus stojí<br /><em>a co k tomu přičíst.</em></h2></div>
-          <p>Tarif je jen část rozpočtu. U českých projektů bývá větší položkou vývoj, napojení na lokální systémy a průběžná správa.</p>
+          <p>Tarif je jen část rozpočtu. Přičtěte k&nbsp;němu vývoj, napojení na lokální systémy a&nbsp;průběžnou správu.</p>
         </header>
         <div class="plus-cost reveal">
           <div class="plus-cost-figures">
@@ -379,8 +398,8 @@
             <div><strong>9</strong><span>expansion stores v ceně</span></div>
           </div>
           <div class="plus-cost-notes">
-            <p>Částky <strong>zveřejňuje Shopify</strong> pro země EU a&nbsp;EHP v&nbsp;<a href="https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/plans-features/shopify-plus-plan" rel="noopener" target="_blank">nápovědě k&nbsp;tarifu Plus</a>; na <a href="https://www.shopify.com/plus/pricing" rel="noopener" target="_blank">stránce s&nbsp;cenami</a> uvádí „od 2 100 €“. V&nbsp;ceně je hlavní obchod a&nbsp;devět expansion stores, neomezený počet uživatelských účtů a&nbsp;prioritní podpora. Ověřeno 7. listopadu 2026.</p>
-            <p>K tarifu je potřeba připočítat <strong>zpracování plateb</strong>, aplikace a hlavně <strong>implementaci</strong> – vývoj šablony, migraci dat, integrace a testování. V prvním roce bývá implementace vyšší položkou než samotný tarif.</p>
+            <p>Částky <strong>zveřejňuje Shopify</strong> pro země EU a&nbsp;EHP v&nbsp;<a href="https://help.shopify.com/en/manual/intro-to-shopify/pricing-plans/plans-features/shopify-plus-plan" rel="noopener" target="_blank">nápovědě k&nbsp;tarifu Plus</a>; na <a href="https://www.shopify.com/plus/pricing" rel="noopener" target="_blank">stránce s&nbsp;cenami</a> uvádí „od 2 100 €“. V&nbsp;ceně je hlavní obchod a&nbsp;devět expansion stores, neomezený počet uživatelských účtů a&nbsp;prioritní podpora. Každý spuštěný expansion store potřebuje vlastní licenci placené šablony. Ověřeno 27. prosince 2026.</p>
+            <p>K tarifu je potřeba připočítat <strong>zpracování plateb</strong>, aplikace a hlavně <strong>implementaci</strong> – vývoj šablony, migraci dat, integrace a testování. V&nbsp;prvním roce může implementace stát víc než samotný tarif.</p>
             <div class="plus-caveat">U&nbsp;složitějších a&nbsp;objemnějších firem může Shopify účtovat proměnný poplatek podle obratu a&nbsp;obchodního modelu. <strong>Sazbu ani hranici nezveřejňuje</strong> a&nbsp;čísla, která kolují po internetu, jsou většinou zastaralá. Trvejte na tom, abyste podmínky dostali písemně od obchodního týmu Shopify.</div>
           </div>
         </div>
@@ -444,8 +463,12 @@
         </header>
         <div class="plus-faq reveal">
           <details>
+            <summary>Co je Shopify Plus?</summary>
+            <p>Shopify Plus je nejvyšší tarif Shopify pro větší a&nbsp;složitější obchody. Běží na stejné platformě a&nbsp;ve stejné administraci jako nižší tarify. Liší se tím, co dovolí: vlastní aplikace se Shopify Functions, úpravy kroků v&nbsp;pokladně, deset obchodů pod jednou smlouvou, neomezené B2B katalogy a&nbsp;vyšší limity API.</p>
+          </details>
+          <details>
             <summary>Od jakého obratu se Shopify Plus vyplatí?</summary>
-            <p>Obrat sám o sobě není rozhodující kritérium. Jednou z přímo porovnatelných položek je poplatek za externí platební bránu: Plus účtuje 0,2 %, Advanced 0,6 %. Rozdíl se vyrovná zhruba tam, kde by úspora na poplatcích přesáhla rozdíl v ceně tarifu. Jinak o&nbsp;Plus rozhoduje, jestli potřebujete jeho funkce.</p>
+            <p>Jen na poplatcích zhruba od 490&nbsp;000&nbsp;€ měsíčně placených kartou přes externí bránu, nebo od 650&nbsp;000&nbsp;€ přes Shopify Payments. Je to můj výpočet pro český obchod: Plus při roční smlouvě stojí asi o&nbsp;1&nbsp;960&nbsp;€ měsíčně víc než Advanced a&nbsp;ušetří 0,4 procentního bodu na externí bráně nebo 0,3 na Shopify Payments. Pod touto hranicí o&nbsp;Plus rozhodují jen funkce. Proměnný poplatek Shopify může hranici ještě posunout výš.</p>
           </details>
           <details>
             <summary>Kolik Shopify Plus stojí?</summary>
@@ -456,16 +479,20 @@
             <p>Záleží na tom, kterou část pokladny chcete upravit. Checkout UI extensions v krocích s kontaktními údaji, dopravou a platbou vyžadují Shopify Plus. Rozšíření děkovací stránky a stavu objednávky jsou dostupná i na nižších tarifech kromě Starter. Functions dodané veřejnou aplikací mohou fungovat na nižších tarifech; vlastní aplikace obsahující Shopify Functions vyžaduje Plus. Záleží také na tom, o&nbsp;které Function API jde.</p>
           </details>
           <details>
-            <summary>B2B je nově i na nižších tarifech. Proč tedy Plus?</summary>
-            <p>Od 2. dubna 2026 jsou firemní profily, až tři katalogy, množstevní ceny a platební podmínky na Basic, Grow, Advanced a Plus. Plus přidává neomezený počet katalogů, přiřazení katalogu konkrétní firmě nebo pobočce, zálohy a částečné platby. Pokud vám tři katalogy stačí, Plus kvůli B2B nepotřebujete.</p>
+            <summary>B2B je nově i&nbsp;na nižších tarifech. Proč tedy Plus?</summary>
+            <p>Od 2. dubna 2026 mají Basic, Grow a&nbsp;Advanced firemní profily, množstevní ceny, splatnost faktur a&nbsp;tři aktivní přiřazení katalogů. Plus tento limit ruší a&nbsp;přidává katalog pro jednu firmu nebo pobočku, zálohy, částečné platby a&nbsp;platbu za jednotlivé zásilky. Pokud vám tři přiřazení stačí, Plus kvůli B2B nepotřebujete.</p>
           </details>
           <details>
             <summary>Jak dlouho trvá migrace na Shopify Plus?</summary>
             <p>Samotná změna tarifu migraci dat nevyžaduje. U&nbsp;přechodu z&nbsp;jiné platformy záleží na rozsahu, harmonogram proto dávám až po kontrole zadání.</p>
           </details>
           <details>
-            <summary>Přijdeme migrací o pozice ve vyhledávání?</summary>
-            <p>Při migraci mohou pozice i návštěvnost kolísat, i když jsou přesměrování správně. Riziko snižuje mapa URL, zachování důležitého obsahu, správné canonical a indexace a kontrola interních odkazů. Po spuštění sledujte Search Console, chyby a návštěvnost. Zachování pozic ani přesnou dobu návratu nelze zaručit. Při přesunu zákazníků z jiné platformy je také potřeba vyřešit obnovení hesel.</p>
+            <summary>Přijdeme migrací o&nbsp;pozice ve vyhledávání?</summary>
+            <p>Při migraci mohou pozice i&nbsp;návštěvnost kolísat, i&nbsp;když jsou přesměrování správně. Riziko snižuje mapa URL, zachování důležitého obsahu, správné canonical a&nbsp;kontrola interních odkazů. Po spuštění sledujte Search Console. Zachování pozic ani přesnou dobu návratu nelze zaručit. <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" rel="noopener">Postup při přesunu webu popisuje Google</a>.</p>
+          </details>
+          <details>
+            <summary>Zůstanou zákazníkům po migraci hesla?</summary>
+            <p>Ne, hesla se mezi platformami přenést nedají. Současné zákaznické účty Shopify je ale ani nepotřebují: zákazník zadá e-mail a&nbsp;přihlásí se jednorázovým kódem. Aktivační e-mail vyžadují jen starší účty typu legacy.</p>
           </details>
         </div>
       </section>
