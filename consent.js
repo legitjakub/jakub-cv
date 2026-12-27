@@ -312,7 +312,7 @@
     if (!footer || footer.querySelector(".jh-consent-manage")) return;
     var b = button("jh-consent-manage", t.manage, renderPrefs);
     var holder = el("div");
-    holder.style.cssText = "flex-basis:100%;margin-top:10px;font-size:11px;opacity:.72";
+    holder.style.cssText = "font-size:13px";
     holder.appendChild(b);
     footer.appendChild(holder);
   }

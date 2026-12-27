@@ -182,7 +182,7 @@ html[lang="en"] .portfolio-home .hero-proof-of-work h1 { max-width:12.5ch; }
 .hero-show:not(.is-ready) .hero-controls { display:none; }
 .hero-clients { display:grid; flex:1; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; margin:0; padding:0; list-style:none; }
 .hero-clients button { width:100%; text-align:left; font-variant-numeric:tabular-nums; }
-.hero-clients button { position:relative; padding:6px 0 10px; border:0; background:none; color:#777971; font:600 12.5px/1.2 "Manrope",sans-serif; cursor:pointer; transition:color .2s ease; }
+.hero-clients button { position:relative; padding:6px 0 10px; border:0; background:none; color:#9a9c93; font:600 13px/1.2 "Manrope",sans-serif; cursor:pointer; transition:color .2s ease; }
 .hero-clients button:hover,.hero-clients button[aria-pressed="true"] { color:#efeee8; }
 .hero-clients button i { position:absolute; left:0; right:0; bottom:0; height:2px; overflow:hidden; background:rgba(255,255,255,.1); }
 .hero-clients button i::after { content:""; position:absolute; inset:0; background:var(--commerce); transform:scaleX(0); transform-origin:left; }
@@ -238,7 +238,8 @@ html.has-case-deck .case-deck-stage>.project-showcase.is-current { z-index:2; tr
 html.has-case-deck .case-deck-stage>.project-showcase.is-past { transform:scale(.97); transform-origin:50% 0; }
 html.has-case-deck .case-deck-stage>.project-showcase::after { content:""; position:absolute; inset:0; z-index:6; background:#000; opacity:0; pointer-events:none; transition:opacity .42s ease; }
 html.has-case-deck .case-deck-stage>.project-showcase.is-past::after { opacity:.45; }
-html.has-case-deck .case-deck .project-gallery>.media-frame video { aspect-ratio:16 / calc(9 * var(--deck-f,1)); object-fit:contain; }
+/* cover: the tile is rarely exactly 16:9, contain left dark bands */
+html.has-case-deck .case-deck .project-gallery>.media-frame video { aspect-ratio:16 / calc(9 * var(--deck-f,1)); object-fit:cover; background:transparent; }
 html.has-case-deck .case-deck .conversion-case-head { margin-bottom:20px; }
 html.has-case-deck .case-deck :is(.conversion-case-head,.case-head) { order:0; }
 html.has-case-deck .case-deck .project-gallery { order:1; }
@@ -298,3 +299,75 @@ html.has-case-deck .case-deck .case-head>.case-more { order:3; align-self:flex-s
 }
 
 html.has-case-deck .case-deck-stage { position:sticky; top:68px; height:var(--stage-h,calc(100svh - 68px)); overflow:hidden; }
+
+/* ── Services: each row points at a project that shows it ────── */
+.portfolio-home :is(.solution-path-list,.shopify-service-list) p>a.service-proof { display:block; width:fit-content; margin-top:4px; padding:6px 0; border:0; color:#d9dad3; font:600 14px/1.5 "Manrope",sans-serif; text-decoration:underline; text-decoration-color:rgba(var(--commerce-rgb),.6); text-decoration-thickness:1px; text-underline-offset:5px; }
+.portfolio-home :is(.solution-path-list,.shopify-service-list) p>a.service-proof:hover { color:var(--commerce); }
+
+/* ── Who does the work: portrait, then the three steps ───────── */
+.about-dev { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(40px,7vw,112px); align-items:center; padding-block:clamp(72px,9vw,128px); background:#0b0e0c; }
+.about-portrait { margin:0; }
+.about-portrait img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; background:#262626; }
+.about-portrait figcaption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 20px; padding-top:16px; color:#a4a69e; font-size:15px; }
+.about-portrait strong { color:var(--paper,#efeee8); font-weight:600; }
+.about-dev h2,.quotes h2 { margin:0; font-size:clamp(34px,4.5vw,62px); line-height:1.08; letter-spacing:-.045em; text-wrap:balance; }
+.about-lead { max-width:56ch; margin:24px 0 0; color:#b4b6ad; font-size:18px; line-height:1.65; }
+.about-steps { display:grid; margin:44px 0 0; padding:0; list-style:none; border-top:1px solid var(--line); }
+.about-steps li { display:grid; grid-template-columns:32px minmax(0,1fr); gap:16px; padding:20px 0; border-bottom:1px solid var(--line); }
+.about-steps li>span { color:var(--commerce); font-size:15px; font-weight:600; line-height:1.75; font-variant-numeric:tabular-nums; }
+.about-steps li>div { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); gap:6px 28px; }
+.about-steps h3 { margin:0; font-size:19px; line-height:1.4; letter-spacing:-.02em; }
+.about-steps p { margin:0; color:#a4a69e; font-size:16px; line-height:1.6; }
+
+/* ── Recommendations: the one light section on the page ──────── */
+.quotes { padding-block:clamp(72px,9vw,128px); background:#efeee8; color:#10110e; }
+.quotes-grid { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(40px,7vw,112px); margin-top:clamp(40px,5vw,72px); }
+.quote { display:flex; flex-direction:column; align-items:flex-start; }
+.quote-logo { width:auto; height:24px; max-width:150px; object-fit:contain; object-position:left center; filter:brightness(0); }
+.quote-dude .quote-logo { height:40px; }
+.quote blockquote { margin:20px 0 0; }
+.quote blockquote p { margin:0; font-size:clamp(18px,1.5vw,21px); font-weight:500; line-height:1.5; letter-spacing:-.015em; text-wrap:pretty; }
+.quote-lead .quote-logo { height:30px; max-width:220px; }
+.quote-lead blockquote { margin-top:32px; }
+.portfolio-home .quote-lead blockquote p { font-size:clamp(25px,2.75vw,40px); line-height:1.28; letter-spacing:-.035em; text-wrap:pretty; }
+.quote footer { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px 24px; width:100%; min-height:0; margin-top:20px; padding:0; border:0; color:#55564f; font:400 15px/1.5 "Manrope",sans-serif; }
+.quote-lead footer { margin-top:auto; padding-top:40px; }
+.quote footer div { display:grid; }
+.quote footer strong { color:#10110e; font-weight:600; }
+.quote footer a { padding:8px 0; color:#10110e; font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px; }
+.quote footer a:hover { color:#385d05; }
+.quotes-side { display:grid; align-content:start; }
+.quotes-side .quote { padding-block:36px; border-top:1px solid rgba(16,17,14,.18); }
+.quotes-side .quote:first-child { padding-top:0; border-top:0; }
+.quotes-side .quote:last-child { padding-bottom:0; }
+.quote details { width:100%; margin-top:12px; }
+.quote summary { display:inline-flex; align-items:center; gap:8px; padding:8px 0; color:#385d05; font-size:15px; font-weight:600; cursor:pointer; list-style:none; }
+.quote summary::-webkit-details-marker { display:none; }
+.quote summary::after { content:"+"; font-size:18px; font-weight:400; line-height:1; }
+.quote details[open] summary::after { content:"−"; }
+.quote details p { max-width:60ch; margin:10px 0 0; color:#40413b; font-size:16px; line-height:1.65; }
+
+/* ── Closing call: solid lime ────────────────────────────────── */
+.closing { display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:clamp(40px,7vw,112px); align-items:end; padding-block:clamp(72px,8vw,120px); background:var(--commerce); color:#091006; }
+.closing h2 { max-width:11ch; margin:0; font-size:clamp(44px,7vw,104px); line-height:1.04; letter-spacing:-.05em; text-wrap:balance; }
+.closing-copy p { max-width:44ch; margin:28px 0 0; color:#1c2a0b; font-size:18px; line-height:1.6; }
+.closing-side { display:grid; }
+.closing-person { display:flex; align-items:center; gap:16px; margin-top:32px; padding-top:24px; border-top:1px solid rgba(9,16,6,.25); }
+.closing-person img { width:72px; height:72px; object-fit:cover; object-position:50% 15%; }
+.closing-person div { display:grid; font-size:15px; line-height:1.5; }
+.closing-person strong { font-size:17px; font-weight:700; }
+.closing-cta { display:flex; justify-content:space-between; align-items:center; min-height:64px; padding:0 24px; background:#091006; color:#f4f5ee; font-size:18px; font-weight:600; transition:background-color .2s ease; }
+.closing-cta:hover { background:#24310f; }
+.closing-mail { width:fit-content; margin-top:14px; padding:10px 0; color:#091006; font-size:17px; font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; overflow-wrap:anywhere; }
+.closing-mail:hover { text-decoration-thickness:2px; }
+.quotes :focus-visible,.closing :focus-visible { outline:2px solid #091006; outline-offset:3px; }
+@media (max-width:899px) {
+  .about-dev,.quotes-grid,.closing { grid-template-columns:minmax(0,1fr); gap:40px; }
+  .about-dev,.quotes,.closing { padding-block:64px; }
+  .about-portrait { max-width:460px; }
+  .about-steps { margin-top:32px; }
+  .about-steps li>div { grid-template-columns:minmax(0,1fr); }
+  .about-lead,.closing-copy p { font-size:17px; }
+  .quote-lead footer { padding-top:28px; }
+  .quotes-side { padding-top:36px; border-top:1px solid rgba(16,17,14,.18); }
+}

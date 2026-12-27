@@ -251,7 +251,7 @@ button,input,textarea,select { font:inherit; }
   outline-offset:4px;
 }
 
-.guide-footer { display:flex; justify-content:space-between; gap:30px; padding-block:30px 44px; border-top:1px solid var(--guide-line); color:var(--guide-dim); font:600 13px "Manrope",sans-serif; text-transform:none; letter-spacing:0; }
+.guide-footer { display:flex; justify-content:space-between; gap:30px; padding-block:30px 44px; border-top:1px solid var(--guide-line); color:var(--guide-muted); font:600 13px "Manrope",sans-serif; text-transform:none; letter-spacing:0; }
 .guide-footer nav { display:flex; gap:24px; }
 .guide-footer a:hover { color:var(--guide-green); }
 
