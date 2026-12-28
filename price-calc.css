@@ -1,0 +1,30 @@
+.price-calc { margin:34px 0 26px; border:1px solid rgba(var(--guide-green-rgb),.35); background:rgba(var(--guide-green-rgb),.03); color-scheme:dark; }
+.price-calc[hidden],.price-calc [hidden] { display:none!important; }
+.price-calc form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 24px; padding:26px; }
+.price-calc label>span,.price-calc legend { display:block; margin:0 0 9px; padding:0; color:#d9dad4; font:600 14px/1.4 "Manrope",sans-serif; }
+.price-calc input[type="number"] { width:100%; min-height:50px; padding:0 14px; border:1px solid rgba(255,255,255,.28); border-radius:0; background:var(--guide-bg); color:var(--guide-text); font:600 17px "Manrope",sans-serif; font-variant-numeric:tabular-nums; }
+.price-calc fieldset { min-width:0; margin:0; padding:0; border:0; }
+.price-calc-options { display:grid; grid-template-columns:1fr 1fr; }
+.price-calc-options label { position:relative; display:grid; place-items:center; min-height:50px; padding:6px 8px; border:1px solid rgba(255,255,255,.28); color:#c9cbc3; font:600 14px/1.25 "Manrope",sans-serif; text-align:center; cursor:pointer; }
+.price-calc-options label+label { border-left:0; }
+.price-calc-options input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; }
+.price-calc-options label:has(input:checked) { border-color:var(--guide-green); background:var(--guide-green); color:#10130c; }
+.price-calc-options label:has(input:focus-visible),.price-calc input:focus-visible { outline:2px solid var(--guide-green); outline-offset:3px; }
+.price-calc .price-calc-check { display:grid; grid-template-columns:22px 1fr; grid-column:1/-1; align-items:center; gap:12px; min-height:44px; cursor:pointer; }
+.price-calc .price-calc-check>span { margin:0; }
+.price-calc-check input { width:22px; height:22px; margin:0; accent-color:var(--guide-green); }
+.price-calc-result { padding:24px 26px 26px; border-top:1px solid var(--guide-line); }
+.article-body .price-calc-result p { margin:0 0 18px; color:var(--guide-text); font-size:18px; font-weight:600; line-height:1.5; }
+.article-body .price-calc-result ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:0; padding:0; list-style:none; }
+.article-body .price-calc-result li { margin:0; padding:18px; border:1px solid var(--guide-line); background:rgba(9,11,10,.78); line-height:1.4; }
+.price-calc-result li>span { display:block; color:var(--guide-muted); font-size:14px; font-weight:600; }
+.price-calc-result li>strong { display:block; margin:10px 0 8px; font-size:25px; letter-spacing:-.035em; line-height:1.1; font-variant-numeric:tabular-nums; }
+.price-calc-result li>small { display:block; color:#a9aba3; font-size:13px; line-height:1.5; }
+.price-calc-result li.is-best { border-color:var(--guide-green); }
+.price-calc-result li.is-best>span { color:var(--guide-green); }
+
+@media (max-width:640px) {
+  .price-calc form { grid-template-columns:1fr; gap:18px; padding:20px; }
+  .price-calc-result { padding:20px; }
+  .article-body .price-calc-result ul { grid-template-columns:1fr; }
+}
