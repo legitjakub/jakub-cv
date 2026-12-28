@@ -158,7 +158,15 @@ setupGuideMobileNavigation();
 document.querySelectorAll('.article-table').forEach((table) => {
   const labels = [...table.querySelectorAll('thead th')].map((cell) => cell.textContent.trim());
   table.querySelectorAll('tbody tr').forEach((row) => {
-    [...row.cells].forEach((cell,index) => cell.dataset.label = labels[index] || '');
+    [...row.cells].forEach((cell,index) => {
+      cell.dataset.label = labels[index] || '';
+      // On phones a cell is a grid of label + content: keep a link and the text around it in one column.
+      if (cell.children.length && cell.childNodes.length > 1) {
+        const content = document.createElement('span');
+        content.append(...cell.childNodes);
+        cell.append(content);
+      }
+    });
   });
   table.classList.add('is-mobile-ready');
 });
