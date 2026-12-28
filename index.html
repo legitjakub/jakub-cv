@@ -65,14 +65,15 @@
     <link rel="stylesheet" href="/work.css?v=e0ea1cd4b6" />
     <link rel="stylesheet" href="/shopify-vyvoj.css?v=6db1352a79" />
     <link rel="stylesheet" href="/project-gallery.css?v=84e5340586" />
-    <link rel="stylesheet" href="/home.css?v=adb6cb6a0e" />
+    <link rel="stylesheet" href="/home.css?v=a825a623f6" />
     <link rel="stylesheet" href="/refine.css?v=4c204f6402" />
     <link rel="stylesheet" href="/mega-menu.css?v=1df51ac58c" />
     <script src="/mega-menu.js?v=1ff09d4bc3" defer></script>
     <script src="/project-gallery.js?v=a057df43da" defer></script>
     <script src="/core.js?v=edaf51bff4" defer></script>
     <script src="/media.js?v=a5e59c6c15" defer></script>
-    <script src="/case-deck.js?v=83ed730608" defer></script>
+    <script src="/case-deck.js?v=a81694cde1" defer></script>
+    <script src="/dev-scene.js?v=f2bc505ec0" defer></script>
     <script src="/hero-show.js?v=46adc413eb" defer></script>
     <script src="/shopify-vyvoj.js?v=49c5719640" defer></script>
     <script type="application/ld+json">
@@ -108,7 +109,7 @@
             "mainEntity": {
               "@id": "https://jhrncir.eu/#case-studies"
             },
-            "dateModified": "2026-11-08"
+            "dateModified": "2026-12-28"
           },
           {
             "@type": "ProfessionalService",
@@ -454,7 +455,7 @@
         <div class="conversion-case-copy reveal">
           <dl>
             <div><dt>Kontext projektu</dt><dd>Přechod českého a slovenského e-shopu s kosmetikou z WooCommerce na Shopify Plus, včetně B2B pro salony.</dd></div>
-            <div><dt>Můj podíl</dt><dd>Migrace obsahu, struktura katalogu, B2B nákup, věrnostní kredit a e-mailová komunikace.</dd></div>
+            <div><dt>Můj podíl</dt><dd>Migrace obsahu, struktura katalogu, B2B nákup, věrnostní kredit a e-&#8288;mailová komunikace.</dd></div>
           </dl>
           <a class="case-more" href="/realizace/facederma/">Celá případová studie <span aria-hidden="true">→</span></a>
           </div>
@@ -570,8 +571,14 @@
       </div>
 
       <section id="spoluprace" class="about-dev section-pad" aria-labelledby="about-title">
-        <figure class="about-portrait">
-          <picture><img src="/assets/jakub-hrncir-portrait-tall-1000.webp" srcset="/assets/jakub-hrncir-portrait-tall-560.webp 560w, /assets/jakub-hrncir-portrait-tall-1000.webp 1000w" sizes="(min-width:900px) 38vw, 88vw" alt="Jakub Hrnčíř, Shopify vývojář" width="1000" height="1250" loading="lazy" decoding="async" /></picture>
+        <figure class="about-portrait dev-scene" data-dev-scene>
+          <div class="dev-stage">
+            <span class="dev-tile" aria-hidden="true"><b>Vývojář</b></span>
+            <span class="dev-person"><img src="/assets/jakub-hrncir-cutout-1100.webp" srcset="/assets/jakub-hrncir-cutout-640.webp 640w, /assets/jakub-hrncir-cutout-1100.webp 1100w" sizes="(min-width:900px) 36vw, 88vw" alt="Jakub Hrnčíř, Shopify vývojář" width="1100" height="1375" loading="lazy" decoding="async" /></span>
+            <span class="dev-card dev-hello" aria-hidden="true"><span>Dobrý den, jsem Jakub.</span></span>
+            <div class="dev-card dev-settings" aria-hidden="true"><div><strong>Nastavení spolupráce</strong><ul><li><span>Přímá domluva</span><i class="dev-switch is-on"></i></li><li><span>Vysvětlení změn</span><i class="dev-switch is-on"></i></li><li><span>Mikromanagement</span><i class="dev-switch"></i></li></ul></div></div>
+            <div class="dev-card dev-code" aria-hidden="true"><div><span><i>{%</i> if <em>eshop.hleda_vyvojare</em> <i>%}</i></span><span>  <i>{%</i> render <b>'jakub'</b> <i>%}</i></span><span><i>{%</i> endif <i>%}</i></span></div></div>
+          </div>
           <figcaption><strong>Jakub Hrnčíř</strong><span>Shopify vývojář, Praha</span></figcaption>
         </figure>
         <div class="about-copy">
@@ -619,8 +626,8 @@
         </header>
         <div class="work-guide-list reveal">
           <a href="/shopify-pruvodce/shopify-seo/" data-track="guide_seo"><span>01 · SEO</span><strong>Co Shopify řeší samo a co musíte nastavit?</strong><b aria-hidden="true">→</b></a>
-          <a href="/shopify-pruvodce/rychlost-shopify-eshopu/" data-track="guide_performance"><span>02 · Výkon</span><strong>Jak zrychlit Shopify e-shop?</strong><b aria-hidden="true">→</b></a>
-          <a href="/shopify-pruvodce/cena-shopify-eshopu/" data-track="guide_price"><span>03 · Náklady</span><strong>Co určuje cenu Shopify e-shopu?</strong><b aria-hidden="true">→</b></a>
+          <a href="/shopify-pruvodce/rychlost-shopify-eshopu/" data-track="guide_performance"><span>02 · Výkon</span><strong>Jak zrychlit Shopify e-&#8288;shop?</strong><b aria-hidden="true">→</b></a>
+          <a href="/shopify-pruvodce/cena-shopify-eshopu/" data-track="guide_price"><span>03 · Náklady</span><strong>Co určuje cenu Shopify e-&#8288;shopu?</strong><b aria-hidden="true">→</b></a>
         </div>
       </section>
 
@@ -670,9 +677,10 @@
           <p>Napište, co chcete změnit. Ozvu se s&nbsp;otázkami a&nbsp;návrhem dalšího postupu.</p>
         </div>
         <div class="closing-side">
+          <span class="closing-peek" data-pop><img src="/assets/jakub-hrncir-cutout-640.webp" alt="Portrét Jakuba Hrnčíře" width="640" height="800" loading="lazy" decoding="async" /></span>
           <a class="closing-cta" href="/shopify-poptavka/?zdroj=zaver" data-track="closing_inquiry">Probrat projekt <span aria-hidden="true">→</span></a>
           <a class="closing-mail" href="mailto:jakub.hrncir24@gmail.com">jakub.hrncir24@gmail.com</a>
-          <div class="closing-person"><img src="/assets/jakub-hrncir-portrait-480.webp" alt="Portrét Jakuba Hrnčíře" width="480" height="480" loading="lazy" decoding="async" /><div><strong>Jakub Hrnčíř</strong><span>Shopify vývojář, Praha</span></div></div>
+          <div class="closing-person"><strong>Jakub Hrnčíř</strong><span>Shopify vývojář, Praha</span></div>
         </div>
       </section>
     </main>

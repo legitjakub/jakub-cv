@@ -62,15 +62,17 @@
     <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin /><link rel="stylesheet" href="/fonts.css?v=2fd096098c" />
     <link rel="stylesheet" href="/core.css?v=c3114875ff" />
     <link rel="stylesheet" href="/work.css?v=e0ea1cd4b6" />
+    <link rel="stylesheet" href="/shopify-vyvoj.css?v=6db1352a79" />
     <link rel="stylesheet" href="/project-gallery.css?v=84e5340586" />
-    <link rel="stylesheet" href="/home.css?v=adb6cb6a0e" />
+    <link rel="stylesheet" href="/home.css?v=a825a623f6" />
     <link rel="stylesheet" href="/refine.css?v=4c204f6402" />
     <link rel="stylesheet" href="/mega-menu.css?v=1df51ac58c" />
     <script src="/mega-menu.js?v=1ff09d4bc3" defer></script>
     <script src="/project-gallery.js?v=a057df43da" defer></script>
     <script src="/core.js?v=edaf51bff4" defer></script>
     <script src="/media.js?v=a5e59c6c15" defer></script>
-    <script src="/case-deck.js?v=83ed730608" defer></script>
+    <script src="/case-deck.js?v=a81694cde1" defer></script>
+    <script src="/dev-scene.js?v=f2bc505ec0" defer></script>
     <script src="/hero-show.js?v=46adc413eb" defer></script>
     <script type="application/ld+json">
       {
@@ -105,7 +107,7 @@
             "mainEntity": {
               "@id": "https://jhrncir.eu/en/#case-studies"
             },
-            "dateModified": "2026-11-08"
+            "dateModified": "2026-12-28"
           },
           {
             "@type": "ProfessionalService",
@@ -356,147 +358,177 @@
       </div>
 
       <div class="case-deck">
-      <section id="posedla" class="project-showcase case-study case-posedla section-pad">
-        <header class="case-head reveal">
-          <div class="case-number">01 / 06</div>
-          <h2 class="case-brand"><img src="/assets/logos/posedla-white.webp" alt="" width="1367" height="176" /><span>Posedla</span></h2>
-          <p>Made-to-measure 3D-printed saddles, sold in four markets from one Shopify Plus store. I worked on it for several months, first directly for the brand, later in the Appfleece team.</p>
-          <div class="case-tags"><span>Shopify Plus</span><span>UX/UI</span><span>Integrations</span><span>Front-end</span></div>
-          <a class="case-more" href="/en/work/posedla/">Full case study <span aria-hidden="true">→</span></a>
+      <section id="posedla" class="project-showcase conversion-case case-posedla-new section-pad" aria-labelledby="posedla-title">
+        <header class="conversion-case-head reveal">
+          <span class="case-order">Shopify Plus, four markets</span>
+          <h2 id="posedla-title" class="case-logo-title"><img src="/assets/logos/posedla-white.webp" alt="" width="1367" height="176" /><span>Posedla</span></h2>
         </header>
         <div class="project-gallery reveal" data-project-gallery>
           <figure class="media-frame media-frame-wide">
             <video poster="/assets/work/posters/posedla-showreel.jpg" muted loop playsinline preload="none" aria-label="Posedla: new store preview" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"><source src="/assets/work/posedla-showreel.mp4" type="video/mp4" /></video>
             <figcaption><span>01</span> Store</figcaption>
           </figure>
-          <figure class="media-frame">
+          <figure class="media-frame conversion-case-secondary">
             <video poster="/assets/work/posters/posedla-academy.jpg" muted loop playsinline preload="none" aria-label="Posedla Academy: interface preview" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"><source src="/assets/work/posedla-academy.mp4" type="video/mp4" /></video>
             <figcaption><span>02</span> Academy</figcaption>
           </figure>
         </div>
-        <blockquote class="case-quote reveal">“Jakub has helped us build and grow our Shopify store both as a freelancer and as part of an agency.” <cite>Jiri Duzar · Co-Founder at Posedla</cite></blockquote>
+        <div class="conversion-case-copy reveal">
+          <dl>
+            <div><dt>The project</dt><dd>Made-to-measure 3D-printed saddles. One Shopify Plus store for the Czech, European, British and American markets.</dd></div>
+            <div><dt>My role</dt><dd>UX and UI, theme development, integrations and parts of Posedla Academy. First directly for the brand, later in the Appfleece team.</dd></div>
+          </dl>
+          <blockquote>“Jakub has helped us build and grow our Shopify store both as a freelancer and as part of an agency.”<cite>Jiri Duzar · Co-Founder at Posedla</cite></blockquote>
+          <a class="case-more" href="/en/work/posedla/">Full case study <span aria-hidden="true">→</span></a>
+          </div>
       </section>
 
-      <section id="facederma" class="project-showcase case-study case-facederma section-pad">
-        <header class="case-head reveal">
-          <div class="case-number">02 / 06</div>
-          <h2 class="case-brand facederma-brand"><img src="/assets/logos/facederma-logo.png" alt="" width="1386" height="224" /><span>Facederma</span></h2>
-          <p>Czech and Slovak skincare stores migrated from WooCommerce to Shopify Plus, with B2B for salons. I worked on the migration and storefront.</p>
-          <div class="case-tags"><span>Shopify Plus</span><span>WooCommerce migration</span><span>B2B</span><span>Loyalty</span></div>
-          <a class="case-more" href="/en/work/facederma/">Full case study <span aria-hidden="true">→</span></a>
+      <section id="facederma" class="project-showcase conversion-case case-facederma-new section-pad" aria-labelledby="facederma-title">
+        <header class="conversion-case-head reveal">
+          <span class="case-order">Migration to Shopify Plus</span>
+          <h2 id="facederma-title" class="case-logo-title case-logo-title-facederma"><img src="/assets/logos/facederma-logo.png" alt="" width="1386" height="224" /><span>Facederma</span></h2>
         </header>
         <div class="project-gallery reveal" data-project-gallery>
           <figure class="media-frame media-frame-wide">
             <video poster="/assets/work/posters/facederma-storefront.jpg" muted loop playsinline preload="none" aria-label="Facederma: storefront preview" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"><source src="/assets/work/facederma-storefront.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"' /><source src="/assets/work/facederma-storefront.mp4" type="video/mp4" /></video>
             <figcaption><span>01</span> Home page</figcaption>
           </figure>
-          <figure class="media-frame">
+          <figure class="media-frame conversion-case-secondary">
             <video poster="/assets/work/posters/facederma-katalog.jpg" muted loop playsinline preload="none" aria-label="Facederma: catalogue and product detail" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"><source src="/assets/work/facederma-katalog.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"' /><source src="/assets/work/facederma-katalog.mp4" type="video/mp4" /></video>
             <figcaption><span>02</span> Catalogue &amp; bundles</figcaption>
           </figure>
-          <figure class="media-frame">
+          <figure class="media-frame conversion-case-secondary">
             <video poster="/assets/work/posters/facederma-mobil.jpg" muted loop playsinline preload="none" aria-label="Facederma: mobile: home page, loyalty programme and salon page" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"><source src="/assets/work/facederma-mobil.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"' /><source src="/assets/work/facederma-mobil.mp4" type="video/mp4" /></video>
             <figcaption><span>03</span> Mobile</figcaption>
           </figure>
         </div>
+        <div class="conversion-case-copy reveal">
+          <dl>
+            <div><dt>The project</dt><dd>Czech and Slovak skincare stores moved from WooCommerce to Shopify Plus, including B2B for salons.</dd></div>
+            <div><dt>My role</dt><dd>Content migration, catalogue structure, B2B ordering, loyalty credit and email.</dd></div>
+          </dl>
+          <a class="case-more" href="/en/work/facederma/">Full case study <span aria-hidden="true">→</span></a>
+          </div>
       </section>
 
-      <section id="bohemian" class="project-showcase case-study case-bohemian section-pad">
-        <header class="case-head reveal">
-          <div class="case-number">03 / 06</div>
-          <h2 class="case-brand bohemian-brand"><img src="/assets/logos/bohemian-coffee-house-white.webp" alt="" width="760" height="276" /><span>Bohemian Coffee House</span></h2>
-          <p>A new Shopify store for a family roastery in Rumburk, designed by Zdeněk Zeman. I developed the theme and coffee data model in the Appfleece team.</p>
-          <div class="case-tags"><span>Shopify theme</span><span>Metafields</span><span>Filters</span><span>Appfleece team</span></div>
-          <a class="case-more" href="/en/work/bohemian/">Full case study <span aria-hidden="true">→</span></a>
+      <section id="bohemian" class="project-showcase conversion-case case-bohemian-new section-pad" aria-labelledby="bohemian-title">
+        <header class="conversion-case-head reveal">
+          <span class="case-order">Shopify theme and data</span>
+          <h2 id="bohemian-title" class="case-logo-title case-logo-title-bohemian"><img src="/assets/logos/bohemian-coffee-house-white.webp" alt="" width="760" height="276" /><span>Bohemian Coffee House</span></h2>
         </header>
         <div class="project-gallery reveal" data-project-gallery>
           <figure class="media-frame media-frame-wide">
             <video poster="/assets/work/posters/bohemian-katalog.jpg" muted loop playsinline preload="none" aria-label="Bohemian Coffee House: collection with filters and flavour profiles" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"><source src="/assets/work/bohemian-katalog.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"' /><source src="/assets/work/bohemian-katalog.mp4" type="video/mp4" /></video>
             <figcaption><span>01</span> Coffee &amp; filters</figcaption>
           </figure>
-          <figure class="media-frame">
+          <figure class="media-frame conversion-case-secondary">
             <video poster="/assets/work/posters/bohemian-produkt.jpg" muted loop playsinline preload="none" aria-label="Bohemian Coffee House: switching from light to dark roast" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"><source src="/assets/work/bohemian-produkt.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"' /><source src="/assets/work/bohemian-produkt.mp4" type="video/mp4" /></video>
             <figcaption><span>02</span> Coffee details</figcaption>
           </figure>
-          <figure class="media-frame">
+          <figure class="media-frame conversion-case-secondary">
             <video poster="/assets/work/posters/bohemian-mobil.jpg" muted loop playsinline preload="none" aria-label="Bohemian Coffee House: mobile: home, collection, product" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"><source src="/assets/work/bohemian-mobil.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"' /><source src="/assets/work/bohemian-mobil.mp4" type="video/mp4" /></video>
             <figcaption><span>03</span> Mobile</figcaption>
           </figure>
         </div>
+        <div class="conversion-case-copy reveal">
+          <dl>
+            <div><dt>The project</dt><dd>A new store for a family roastery in Rumburk. Designed by Zdeněk Zeman, developed in the Appfleece team.</dd></div>
+            <div><dt>My role</dt><dd>Theme, coffee data model, filters, taste profiles and links between light and dark roasts.</dd></div>
+          </dl>
+          <a class="case-more" href="/en/work/bohemian/">Full case study <span aria-hidden="true">→</span></a>
+          </div>
       </section>
 
-      <section id="molecules" class="project-showcase case-study case-molecules section-pad">
-        <header class="case-head reveal">
-          <div class="case-number">04 / 06</div>
-          <h2 class="case-brand molecules-brand"><img src="/assets/logos/molecules-of-life.svg" alt="" width="726" height="216" /><span>Molecules of Life</span></h2>
-          <p>Levandulové údolí’s separate Shopify store for Germany; its Czech store stayed on Shoptet. I developed product pages and the mobile interface in the Appfleece team.</p>
-          <div class="case-tags"><span>Shopify</span><span>Localisation</span><span>Product page</span><span>Mobile UX</span></div>
-          <a class="case-more" href="/en/work/molecules/">Full case study <span aria-hidden="true">→</span></a>
+      <section id="molecules" class="project-showcase conversion-case case-molecules-new section-pad" aria-labelledby="molecules-title">
+        <header class="conversion-case-head reveal">
+          <span class="case-order">Launch in Germany</span>
+          <h2 id="molecules-title" class="case-logo-title case-logo-title-molecules"><img src="/assets/logos/molecules-of-life.svg" alt="" width="726" height="216" /><span>Molecules of Life</span></h2>
         </header>
         <div class="project-gallery reveal" data-project-gallery>
           <figure class="media-frame media-frame-wide">
             <video poster="/assets/work/posters/molecules-product.jpg" muted loop playsinline preload="none" aria-label="Molecules of Life: product page" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"><source src="/assets/work/molecules-product.mp4" type="video/mp4" /></video>
             <figcaption><span>01</span> Product details</figcaption>
           </figure>
-          <figure class="media-frame">
+          <figure class="media-frame conversion-case-secondary">
             <video poster="/assets/work/posters/molecules-mobile.jpg" muted loop playsinline preload="none" aria-label="Molecules of Life: mobile preview" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"><source src="/assets/work/molecules-mobile.mp4" type="video/mp4" /></video>
             <figcaption><span>02</span> Mobile</figcaption>
           </figure>
         </div>
+        <div class="conversion-case-copy reveal">
+          <dl>
+            <div><dt>The project</dt><dd>A new Shopify store for Levandulové údolí’s launch in Germany. The Czech store stayed on Shoptet.</dd></div>
+            <div><dt>My role</dt><dd>Product pages, the mobile interface and theme changes for a larger catalogue, in the Appfleece team.</dd></div>
+          </dl>
+          <a class="case-more" href="/en/work/molecules/">Full case study <span aria-hidden="true">→</span></a>
+          </div>
       </section>
 
-      <section id="peaceofalm" class="project-showcase case-study case-peaceofalm section-pad">
-        <header class="case-head reveal">
-          <div class="case-number">05 / 06</div>
-          <h2 class="case-brand peaceofalm-brand"><img src="/assets/logos/peace-of-alm-white.webp" alt="" width="1001" height="143" /><span>Peace of Alm</span></h2>
-          <p>Baby skincare from the Austrian Alps. I adapted the Shopify theme, typography, product labels and bundles as part of the Appfleece team.</p>
-          <div class="case-tags"><span>Theme customisation</span><span>Typography</span><span>Labels</span><span>Bundles</span></div>
-          <a class="case-more" href="/en/work/peaceofalm/">Full case study <span aria-hidden="true">→</span></a>
+      <section id="peaceofalm" class="project-showcase conversion-case case-peaceofalm-new section-pad" aria-labelledby="peaceofalm-title">
+        <header class="conversion-case-head reveal">
+          <span class="case-order">Theme customisation</span>
+          <h2 id="peaceofalm-title" class="case-logo-title case-logo-title-peaceofalm"><img src="/assets/logos/peace-of-alm-white.webp" alt="" width="1001" height="143" /><span>Peace of Alm</span></h2>
         </header>
         <div class="project-gallery reveal" data-project-gallery>
           <figure class="media-frame media-frame-wide">
             <video poster="/assets/work/posters/peaceofalm-obchod.jpg" muted loop playsinline preload="none" aria-label="Peace of Alm: store home page" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"><source src="/assets/work/peaceofalm-obchod.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"' /><source src="/assets/work/peaceofalm-obchod.mp4" type="video/mp4" /></video>
             <figcaption><span>01</span> Store</figcaption>
           </figure>
-          <figure class="media-frame">
+          <figure class="media-frame conversion-case-secondary">
             <video poster="/assets/work/posters/peaceofalm-balicek.jpg" muted loop playsinline preload="none" aria-label="Peace of Alm: discounted bundle with labels" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"><source src="/assets/work/peaceofalm-balicek.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"' /><source src="/assets/work/peaceofalm-balicek.mp4" type="video/mp4" /></video>
             <figcaption><span>02</span> Labels &amp; bundles</figcaption>
           </figure>
-          <figure class="media-frame">
+          <figure class="media-frame conversion-case-secondary">
             <video poster="/assets/work/posters/peaceofalm-mobil.jpg" muted loop playsinline preload="none" aria-label="Peace of Alm: mobile: home, bundle, product" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"><source src="/assets/work/peaceofalm-mobil.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"' /><source src="/assets/work/peaceofalm-mobil.mp4" type="video/mp4" /></video>
             <figcaption><span>03</span> Mobile</figcaption>
           </figure>
         </div>
+        <div class="conversion-case-copy reveal">
+          <dl>
+            <div><dt>The project</dt><dd>A Shopify store for certified baby skincare from the Austrian Alps. Theme work in the Appfleece team.</dd></div>
+            <div><dt>My role</dt><dd>Custom typography, product labels and clear bundles that list what is inside.</dd></div>
+          </dl>
+          <a class="case-more" href="/en/work/peaceofalm/">Full case study <span aria-hidden="true">→</span></a>
+          </div>
       </section>
 
-      <section id="surprisedrinks" class="project-showcase case-study case-surprise section-pad">
-        <header class="case-head reveal">
-          <div class="case-number">06 / 06</div>
-          <h2 class="case-brand surprise-brand"><img src="/assets/logos/surprisedrinks-logo.avif" alt="" width="456" height="160" /><span>Surprise Drinks</span></h2>
-          <p>A Shopify brand site with licensed mini-games reached by QR codes on the bottles. I worked on the site in the Appfleece team; it has no direct sales.</p>
-          <div class="case-tags"><span>Shopify</span><span>Brand site</span><span>Mini-games</span><span>Localisation</span></div>
-          <a class="case-more" href="/en/work/surprisedrinks/">Full case study <span aria-hidden="true">→</span></a>
+      <section id="surprisedrinks" class="project-showcase conversion-case case-surprise-new section-pad" aria-labelledby="surprisedrinks-title">
+        <header class="conversion-case-head reveal">
+          <span class="case-order">Brand site and mini-games</span>
+          <h2 id="surprisedrinks-title" class="case-logo-title case-logo-title-surprise"><img src="/assets/logos/surprisedrinks-logo.avif" alt="" width="456" height="160" /><span>Surprise Drinks</span></h2>
         </header>
         <div class="project-gallery reveal" data-project-gallery>
           <figure class="media-frame media-frame-wide">
             <video poster="/assets/work/posters/surprisedrinks-site.jpg" muted loop playsinline preload="none" aria-label="Surprise Drinks: brand site: licences and flavours" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"><source src="/assets/work/surprisedrinks-site.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"' /><source src="/assets/work/surprisedrinks-site.mp4" type="video/mp4" /></video>
             <figcaption><span>01</span> Brand site</figcaption>
           </figure>
-          <figure class="media-frame">
+          <figure class="media-frame conversion-case-secondary">
             <video poster="/assets/work/posters/surprisedrinks-games.jpg" muted loop playsinline preload="none" aria-label="Surprise Drinks: mini-games: memory, word search and jigsaw" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"><source src="/assets/work/surprisedrinks-games.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"' /><source src="/assets/work/surprisedrinks-games.mp4" type="video/mp4" /></video>
             <figcaption><span>02</span> Mini-games</figcaption>
           </figure>
-          <figure class="media-frame">
+          <figure class="media-frame conversion-case-secondary">
             <video poster="/assets/work/posters/surprisedrinks-mobil.jpg" muted loop playsinline preload="none" aria-label="Surprise Drinks: mobile: home, licences and games" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback"><source src="/assets/work/surprisedrinks-mobil.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"' /><source src="/assets/work/surprisedrinks-mobil.mp4" type="video/mp4" /></video>
             <figcaption><span>03</span> Mobile</figcaption>
           </figure>
         </div>
+        <div class="conversion-case-copy reveal">
+          <dl>
+            <div><dt>The project</dt><dd>A site for children’s drinks with a licensed toy. A QR code on the bottle leads to the mini-games.</dd></div>
+            <div><dt>My role</dt><dd>Brand site, mobile mini-games, licensed content and localisation, in the Appfleece team. No direct sales.</dd></div>
+          </dl>
+          <a class="case-more" href="/en/work/surprisedrinks/">Full case study <span aria-hidden="true">→</span></a>
+          </div>
       </section>
       </div>
 
       <section id="working-together" class="about-dev section-pad" aria-labelledby="about-title">
-        <figure class="about-portrait">
-          <picture><img src="/assets/jakub-hrncir-portrait-tall-1000.webp" srcset="/assets/jakub-hrncir-portrait-tall-560.webp 560w, /assets/jakub-hrncir-portrait-tall-1000.webp 1000w" sizes="(min-width:900px) 38vw, 88vw" alt="Jakub Hrnčíř, Shopify developer" width="1000" height="1250" loading="lazy" decoding="async" /></picture>
+        <figure class="about-portrait dev-scene" data-dev-scene>
+          <div class="dev-stage">
+            <span class="dev-tile" aria-hidden="true"><b>Developer</b></span>
+            <span class="dev-person"><img src="/assets/jakub-hrncir-cutout-1100.webp" srcset="/assets/jakub-hrncir-cutout-640.webp 640w, /assets/jakub-hrncir-cutout-1100.webp 1100w" sizes="(min-width:900px) 36vw, 88vw" alt="Jakub Hrnčíř, Shopify developer" width="1100" height="1375" loading="lazy" decoding="async" /></span>
+            <span class="dev-card dev-hello" aria-hidden="true"><span>Hi, I’m Jakub.</span></span>
+            <div class="dev-card dev-settings" aria-hidden="true"><div><strong>Working together</strong><ul><li><span>Direct contact</span><i class="dev-switch is-on"></i></li><li><span>Changes explained</span><i class="dev-switch is-on"></i></li><li><span>Micromanagement</span><i class="dev-switch"></i></li></ul></div></div>
+            <div class="dev-card dev-code" aria-hidden="true"><div><span><i>{%</i> if <em>store.needs_developer</em> <i>%}</i></span><span>  <i>{%</i> render <b>'jakub'</b> <i>%}</i></span><span><i>{%</i> endif <i>%}</i></span></div></div>
+          </div>
           <figcaption><strong>Jakub Hrnčíř</strong><span>Shopify developer, Prague</span></figcaption>
         </figure>
         <div class="about-copy">
@@ -540,9 +572,10 @@
           <p>Tell me what you want to change. I’ll come back with questions and a suggested next step.</p>
         </div>
         <div class="closing-side">
+          <span class="closing-peek" data-pop><img src="/assets/jakub-hrncir-cutout-640.webp" alt="Portrait of Jakub Hrnčíř" width="640" height="800" loading="lazy" decoding="async" /></span>
           <a class="closing-cta" href="/shopify-enquiry/?source=home">Start a project <span aria-hidden="true">→</span></a>
           <a class="closing-mail" href="mailto:jakub.hrncir24@gmail.com">jakub.hrncir24@gmail.com</a>
-          <div class="closing-person"><img src="/assets/jakub-hrncir-portrait-480.webp" alt="Portrait of Jakub Hrnčíř" width="480" height="480" loading="lazy" decoding="async" /><div><strong>Jakub Hrnčíř</strong><span>Shopify developer, Prague</span></div></div>
+          <div class="closing-person"><strong>Jakub Hrnčíř</strong><span>Shopify developer, Prague</span></div>
         </div>
       </section>
     </main>
