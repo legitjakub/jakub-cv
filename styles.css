@@ -1656,69 +1656,16 @@ main > section:not(.hero) { content-visibility:visible; contain:none; }
   .work-page .nav-actions .lang-switch { display:none; }
 }
 
-/* Homepage portrait: keep the original photograph, remove the visible card. */
-.portrait-wrap {
-  width:100%;
-  max-width:590px;
-  isolation:isolate;
-}
-.portrait-wrap::before {
-  display:none;
-}
-.portrait-frame {
-  aspect-ratio:1/1.08;
-  overflow:hidden;
-  border:0;
-  border-radius:0;
-  background:transparent;
-  box-shadow:none;
-}
-.portrait-frame img {
-  object-position:50% 29%;
-  filter:grayscale(1) contrast(1.1) brightness(.94);
-  transform:scale(1.012);
-  -webkit-mask-image:
-    linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),
-    linear-gradient(180deg,transparent 0,#000 15%,#000 80%,transparent 100%);
-  -webkit-mask-composite:source-in;
-  mask-image:
-    linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),
-    linear-gradient(180deg,transparent 0,#000 15%,#000 80%,transparent 100%);
-  mask-composite:intersect;
-}
-.portrait-wrap:hover .portrait-frame img {
-  transform:scale(1.025);
-  filter:grayscale(.3) contrast(1.05) brightness(.96);
-}
-.portrait-shade {
-  background:
-    linear-gradient(180deg,#0a0a0a 0%,transparent 15%,transparent 78%,#0a0a0a 100%),
-    linear-gradient(90deg,rgba(10,10,10,.5),transparent 18%,transparent 82%,rgba(10,10,10,.5));
-}
+/* Portrait: the cut-out steps out of a lime tile, as on the homepage. */
+.portrait-wrap { width:100%; max-width:460px; isolation:isolate; }
+.portrait-wrap::before { display:none; }
+.portrait-frame { aspect-ratio:4/5; overflow:hidden; border:0; border-radius:0 0 14px 14px; background:none; box-shadow:none; }
+.portrait-frame::before { content:""; position:absolute; inset:15% 0 0; border-radius:14px; background:radial-gradient(120% 90% at 50% 8%,#d3ff84 0,var(--commerce) 62%); }
+.portrait-frame img,
+.portrait-wrap:hover .portrait-frame img { position:absolute; left:0; bottom:0; display:block; width:100%; height:auto; filter:none; transform:translateY(2.4%) scale(1.03); transform-origin:50% 100%; }
 
 @media (max-width:760px) {
-  .portrait-wrap {
-    width:100vw;
-    max-width:none;
-    margin-left:calc(50% - 50vw);
-  }
-  .portrait-frame {
-    aspect-ratio:1/1.02;
-    border:0;
-    border-radius:0;
-    box-shadow:none;
-  }
-  .portrait-frame img {
-    object-position:50% 27%;
-    -webkit-mask-image:
-      linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),
-      linear-gradient(180deg,transparent 0,#000 14%,#000 82%,transparent 100%);
-    -webkit-mask-composite:source-in;
-    mask-image:
-      linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),
-      linear-gradient(180deg,transparent 0,#000 14%,#000 82%,transparent 100%);
-    mask-composite:intersect;
-  }
+  .portrait-wrap { width:100%; max-width:460px; margin:0 auto; }
 }
 
 /* Keep the portfolio composed on large and ultra-wide displays. */
@@ -1838,7 +1785,6 @@ main > section:not(.hero) { content-visibility:visible; contain:none; }
     gap:clamp(72px,6vw,118px);
   }
   .hero-title { max-width:820px; font-size:clamp(76px,4.7vw,102px); }
-  .portrait-wrap { max-width:535px; }
 }
 
 @media (max-width:760px) {
