@@ -59,6 +59,7 @@ class Page(HTMLParser):
         if tag == 'script' and self.in_json:
             try: self.schemas.append(json.loads(self.json_buffer))
             except ValueError as error: raise ValueError(f'JSON-LD: {error}')
+            if '&nbsp;' in self.json_buffer: raise ValueError('JSON-LD: HTML entity &nbsp; would be shown literally')
             self.in_json = False
         if tag == 'summary': self.in_summary = False
         if tag in ('p', 'li', 'br') and self.detail is not None and not self.in_summary:
