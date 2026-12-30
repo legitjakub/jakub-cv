@@ -171,6 +171,7 @@ body.case-page footer { background:#0a0a0a; }
 .tour-head { display:grid; grid-template-columns:minmax(190px,.4fr) minmax(0,1fr); gap:6px clamp(30px,6vw,96px); align-items:end; }
 .tour-eyebrow { grid-column:1; color:var(--case-accent); font:600 13px/1.4 "Manrope",sans-serif; }
 .tour-head h2 { grid-column:1; margin:0; font-size:clamp(26px,2.7vw,40px); line-height:1.06; letter-spacing:-.05em; }
+.tour-head h2:last-child { grid-column:1/-1; }
 .tour-head p { grid-column:2; grid-row:1/3; max-width:560px; margin:0; color:var(--case-body); font-size:15px; line-height:1.7; }
 
 .tour { position:relative; margin-top:clamp(30px,4vw,48px); }
@@ -271,7 +272,6 @@ body.case-page footer { background:#0a0a0a; }
 .brand-fonts { display:flex; flex-wrap:wrap; gap:14px 40px; margin:8px 0 0; padding:0; list-style:none; }
 .brand-fonts li { display:flex; flex-direction:column; gap:3px; }
 .brand-fonts b { color:var(--case-strong); font-size:19px; font-weight:600; letter-spacing:-.02em; }
-.brand-note { margin:0; color:var(--case-body); font-size:12.5px; }
 
 .shot-dialog { width:min(1440px,calc(100vw - 32px)); max-width:none; max-height:calc(100dvh - 32px); padding:0; overflow:auto; border:1px solid rgba(255,255,255,.16); background:#0b0c0b; color:#efeee8; }
 .shot-dialog::backdrop { background:rgba(4,5,4,.84); }
