@@ -1,18 +1,19 @@
-/* Homepage case studies: one gesture, one project.
+/* Homepage case studies, one project per screen. Two modes share one layout
+   (home.css) and differ in who moves the page:
 
-   The projects share a stage that sticks under the header inside a taller
-   track, so the page can scroll within the track without anything moving on
-   screen. That keeps the scrollbar honest and lets the script decide what a
+   Touch: the browser does, the script never touches the scroll position. The
+   projects are cards that stick under the header, so the next one slides over
+   the last one with the finger, and scroll-snap stops a swipe at every card.
+
+   Wheel, trackpad and keys: one gesture, one project. The projects share a
+   stage that sticks inside a taller track, and the script decides what a
    gesture means instead of reading the project off the scroll position:
-
-   - wheel and trackpad: one swipe or notch moves one project. Momentum after
-     the swipe is absorbed; a new swipe, or a wheel that keeps turning, moves on.
-   - touch: a swipe on the stage moves one project as soon as it is clear.
+   - one swipe or notch moves one project. Momentum after the swipe is
+     absorbed; a new swipe, or a wheel that keeps turning, moves on.
    - the swipe that reaches the deck stops at its first (or last) project.
    - before the first and after the last project the page scrolls as usual.
 
-   The layout is plain CSS with the same rows on every slide (home.css). Short
-   windows and reduced motion keep the ordinary list. */
+   Short windows and reduced motion keep the ordinary list. */
 (() => {
   const deck = document.querySelector('.case-deck');
   if (!deck) return;
@@ -28,11 +29,10 @@
   const SUSTAIN = 720;       // a wheel still turning after this moves on
   const GAP = 160;           // silence that ends a gesture
   const WINDOW = 120;        // speed is summed over this many milliseconds
-  const SWIPE = 32;          // finger travel that counts as a swipe
   const calm = window.matchMedia('(prefers-reduced-motion:no-preference)');
-  const touch = window.matchMedia('(hover:none) and (pointer:coarse)');
+  const touch = window.matchMedia('(pointer:coarse)');
 
-  let enabled = false;
+  let mode = '';             // 'stack' on touch, 'stage' elsewhere, '' for the ordinary list
   let index = 0;
   let inside = false;
   let framePending = false;
@@ -79,28 +79,42 @@
   next.textContent = '↓';
   next.addEventListener('click', () => navigate(index + 1));
   controls.append(status, hint, previous, next);
+  // Where a touch swipe comes to rest. Cards stick, so they cannot be the snap
+  // points themselves.
+  const stops = slides.map((slide, position) => {
+    const stop = document.createElement('span');
+    stop.className = 'deck-stop';
+    stop.setAttribute('aria-hidden', 'true');
+    stop.style.setProperty('--at', position);
+    return stop;
+  });
 
   /* ── Track geometry ── */
   const TRACK = 2 * RUNWAY + last * STEP;
   const start = () => deck.getBoundingClientRect().top + scrollY - HEADER;
-  const rest = project => RUNWAY + project * STEP;
+  const card = () => slides[0].offsetHeight;
+  const rest = project => mode === 'stack' ? project * card() : RUNWAY + project * STEP;
   const clamp = project => Math.max(0, Math.min(last, project));
-  const nearest = position => clamp(Math.round((position - RUNWAY) / STEP));
+  const nearest = position => clamp(Math.round(mode === 'stack' ? position / card() : (position - RUNWAY) / STEP));
   const place = position => scrollTo({ top:Math.max(0, start() + position), behavior:'instant' });
 
   /* ── State on screen ── */
+  // On touch only the cards under the current one are out of sight.
+  const hidden = position => mode === 'stack' ? position < index : position !== index;
   function paint(selected) {
-    const focusMoved = selected !== index && slides[index].contains(document.activeElement);
+    const focusMoved = mode === 'stage' && selected !== index && slides[index].contains(document.activeElement);
     index = selected;
     slides.forEach((slide, position) => {
       slide.classList.toggle('is-past', position < index);
       slide.classList.toggle('is-current', position === index);
       slide.classList.toggle('is-next', position > index);
-      slide.inert = position !== index;
-      slide.setAttribute('aria-hidden', String(position !== index));
-      if (position !== index) slide.querySelectorAll('video').forEach(video => video.pause());
+      if (mode === 'stage') {
+        slide.inert = position !== index;
+        slide.setAttribute('aria-hidden', String(position !== index));
+      }
+      if (hidden(position)) slide.querySelectorAll('video').forEach(video => video.pause());
     });
-    const bounds = stage.getBoundingClientRect();
+    const bounds = slides[index].getBoundingClientRect();
     if (!document.hidden && bounds.top < innerHeight && bounds.bottom > HEADER) {
       slides[index].querySelectorAll('video').forEach(video => {
         if (!video.closest('[hidden]') && video.dataset.userPaused !== '1') video.play().catch(() => {});
@@ -120,7 +134,7 @@
   }
   // A clip started by media.js on a hidden slide is held back.
   slides.forEach((slide, position) => slide.querySelectorAll('video').forEach(video => {
-    video.addEventListener('play', () => { if (enabled && position !== index) video.pause(); });
+    video.addEventListener('play', () => { if (mode && hidden(position)) video.pause(); });
   }));
 
   function show(project) {
@@ -173,7 +187,7 @@
     place(rest(project));
   }
   function onWheel(event) {
-    if (!enabled || event.ctrlKey || !event.deltaY || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
+    if (mode !== 'stage' || event.ctrlKey || !event.deltaY || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
     const delta = event.deltaMode === 1 ? event.deltaY * 32 : event.deltaMode === 2 ? event.deltaY * innerHeight : event.deltaY;
     track(delta, event.timeStamp || performance.now());
     gesture.seen = performance.now();
@@ -193,33 +207,10 @@
     show(target);
   }
 
-  /* ── Touch ── */
-  const finger = { down:false, onStage:false, x:0, y:0, used:false, scrolled:false, flingAt:-1e9, y0:0, dir:1 };
-  function onTouchStart(event) {
-    const point = event.touches[0];
-    Object.assign(finger, { down:true, onStage:event.touches.length === 1 && inside && stage.contains(event.target), x:point.clientX, y:point.clientY, used:false, scrolled:false, flingAt:-1e9 });
-    leavingUntil = 0;
-  }
-  function onTouchMove(event) {
-    if (!enabled || !finger.onStage || finger.used || root.classList.contains('is-zoomed')) return;
-    if (event.touches.length > 1) { finger.used = true; return; }
-    const point = event.touches[0];
-    const up = finger.y - point.clientY, across = Math.abs(point.clientX - finger.x);
-    if (across > SWIPE && across > Math.abs(up)) { finger.used = true; return; }
-    if (Math.abs(up) < SWIPE || Math.abs(up) < across * 1.2) return;
-    finger.used = true;
-    navigate(index + Math.sign(up));
-  }
-  function onTouchEnd(event) {
-    if (event.touches.length) return;
-    finger.down = false;
-    if (finger.scrolled) finger.flingAt = performance.now(); // momentum may follow
-  }
-
   /* ── Keyboard ── */
   const KEYS = { ArrowDown:1, PageDown:1, ' ':1, ArrowUp:-1, PageUp:-1 };
   function onKey(event) {
-    if (!enabled || !inside || !(event.key in KEYS) || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (mode !== 'stage' || !inside || !(event.key in KEYS) || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
     const target = event.target;
     if (target.closest && target.closest('input,textarea,select,[contenteditable],[role="tablist"]')) return;
     if (event.key === ' ' && target.closest && target.closest('button,a,summary,video')) return;
@@ -235,20 +226,16 @@
 
   /* ── Scroll position ── */
   function update() {
-    if (!enabled) return;
-    const now = performance.now();
+    if (!mode) return;
     const position = scrollY - start();
-    const within = position >= -1 && position <= TRACK + 1;
-    if (scrollY !== finger.y0) finger.dir = Math.sign(scrollY - finger.y0);
-    finger.y0 = scrollY;
-    if (finger.down) finger.scrolled = true;
-    const flinging = finger.scrolled && (finger.down || now - finger.flingAt < 200);
-    if (flinging && !finger.down) finger.flingAt = now;
-    const wheeling = now - gesture.seen < GAP;
+    const end = mode === 'stack' ? last * card() : TRACK;
+    const within = position >= -1 && position <= end + 1;
+    const now = performance.now();
+    const wheeling = mode === 'stage' && now - gesture.seen < GAP;
     if (now < leavingUntil || (wheeling && gesture.page)) {
       if (!within) leavingUntil = 0;
-    } else if (within && (wheeling || flinging)) {
-      if (!inside) arrive(wheeling ? gesture.dir : finger.dir);
+    } else if (within && wheeling) {
+      if (!inside) arrive(gesture.dir);
       else if (Math.abs(position - rest(index)) > 1) place(rest(index));
     } else {
       const selected = nearest(position);
@@ -256,6 +243,9 @@
     }
     inside = within;
     root.classList.toggle('is-case-deck-active', within);
+    // Between two cards a slow drag must settle on one of them. At the outer
+    // cards the page is free to scroll away.
+    root.classList.toggle('is-between-cards', mode === 'stack' && position > 1 && position < end - 1);
   }
 
   /* ── On and off ── */
@@ -274,32 +264,36 @@
       if (tallest) deck.style.setProperty('--deck-copy', `${Math.ceil(tallest)}px`);
     }
     deck.style.setProperty('--deck-track', `${TRACK}px`);
+    deck.style.setProperty('--deck-total', `"${String(slides.length).padStart(2, '0')}"`);
   }
-  function disable() {
-    if (!enabled) return;
-    enabled = false;
+  function setMode(wanted) {
+    if (mode === wanted) return;
+    mode = wanted;
     inside = false;
+    stage.remove();
+    stops.forEach(stop => stop.remove());
     slides.forEach(slide => {
-      deck.append(slide);
       slide.inert = false;
       slide.removeAttribute('aria-hidden');
       slide.classList.remove('is-current', 'is-past', 'is-next');
     });
-    stage.remove();
-    root.classList.remove('has-case-deck', 'is-case-deck-active');
-    deck.style.removeProperty('--deck-copy');
-    deck.style.removeProperty('--deck-track');
+    root.classList.remove('is-case-deck-active', 'is-between-cards');
+    root.classList.toggle('has-case-deck', !!mode);
+    root.classList.toggle('has-case-stack', mode === 'stack');
+    if (mode === 'stage') {
+      stage.append(...slides, dots, controls);
+      deck.append(stage);
+    } else {
+      deck.append(...slides);
+      if (mode) deck.append(...stops);
+    }
   }
   function sync() {
     const height = touch.matches ? probe.offsetHeight || innerHeight : innerHeight;
-    if (!calm.matches || innerWidth < 320 || height < 600) { disable(); return; }
     const held = inside;
-    if (!enabled) {
-      enabled = true;
-      root.classList.add('has-case-deck');
-      stage.append(...slides, dots, controls);
-      deck.append(stage);
-    }
+    const fits = calm.matches && innerWidth >= 320 && height >= 600;
+    setMode(!fits ? '' : touch.matches ? 'stack' : 'stage');
+    if (!mode) return;
     measure();
     paint(index);
     if (held) place(rest(index));
@@ -307,24 +301,18 @@
   }
   function onResize() {
     // On a phone only a turn or a new width matters, not the address bar.
-    if (touch.matches && innerWidth === width && enabled) return;
+    if (touch.matches && innerWidth === width && mode) return;
     width = innerWidth;
     sync();
   }
   function onHash() {
     const selected = location.hash === '#case-studies' ? 0 : slides.findIndex(slide => '#' + slide.id === location.hash);
-    if (enabled && selected >= 0) show(selected);
+    if (mode && selected >= 0) show(selected);
     update();
   }
 
   document.body.append(probe);
   addEventListener('wheel', onWheel, { passive:false });
-  addEventListener('touchstart', onTouchStart, { passive:true });
-  addEventListener('touchmove', onTouchMove, { passive:true });
-  addEventListener('touchend', onTouchEnd, { passive:true });
-  addEventListener('touchcancel', onTouchEnd, { passive:true });
-  // Zoomed in, a finger moves the view, not the slideshow.
-  window.visualViewport?.addEventListener('resize', () => root.classList.toggle('is-zoomed', window.visualViewport.scale > 1.05));
   addEventListener('keydown', onKey);
   addEventListener('scroll', () => {
     if (framePending) return;
@@ -335,8 +323,8 @@
   addEventListener('resize', onResize);
   calm.addEventListener('change', sync);
   touch.addEventListener('change', sync);
-  document.fonts?.ready.then(() => { if (enabled) measure(); });
-  addEventListener('load', () => { if (enabled) measure(); }, { once:true });
+  document.fonts?.ready.then(() => { if (mode) measure(); });
+  addEventListener('load', () => { if (mode) measure(); }, { once:true });
   sync();
   onHash();
 })();
