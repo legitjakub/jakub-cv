@@ -48,6 +48,18 @@
     }));
   };
   const duration = () => (motion && chips[at].dataset.dur ? Number(chips[at].dataset.dur) : DURATION);
+  const label = (c) => { capName.textContent = c.dataset.name; capSub.textContent = c.dataset.sub; };
+  // The caption keeps the height of its longest text. Otherwise the whole page
+  // below moves whenever a store needs one line more than the last one.
+  const capText = capName.parentElement;
+  let capWidth = 0;
+  const fitCaption = () => {
+    capWidth = innerWidth;
+    capText.style.minHeight = '';
+    const tallest = Math.max(...chips.map((c) => { label(c); return capText.offsetHeight; }));
+    label(chips[at]);
+    capText.style.minHeight = `${tallest}px`;
+  };
   const go = (i) => {
     i = (i + screens.length) % screens.length;
     at = i;
@@ -60,8 +72,7 @@
     const c = chips[i];
     url.textContent = c.dataset.domain;
     caption.href = c.dataset.href;
-    capName.textContent = c.dataset.name;
-    capSub.textContent = c.dataset.sub;
+    label(c);
     restart();
   };
   const restart = () => {
@@ -93,6 +104,9 @@
   document.addEventListener('visibilitychange', () => { hold = document.hidden; restart(); });
 
   show.classList.add('is-ready');
+  fitCaption();
+  if (document.fonts) document.fonts.ready.then(fitCaption);
+  window.addEventListener('resize', () => { if (innerWidth !== capWidth) fitCaption(); });
   setPaused(reduced);
   go(0);
   const afterLoad = () => {

@@ -233,15 +233,19 @@ html.is-case-deck-active .to-top { opacity:0; pointer-events:none; }
 html.has-case-deck .case-deck {
   --deck-h:calc(100svh - 68px); --deck-head:60px; --deck-gap:20px; --deck-pad-top:20px; --deck-pad-bottom:92px;
   --deck-room:calc(var(--deck-h) - var(--deck-pad-top) - var(--deck-head) - 2*var(--deck-gap) - var(--deck-copy,96px) - var(--deck-pad-bottom));
-  position:relative; height:calc(100lvh - 68px + var(--deck-track,2140px)); scroll-margin-top:68px;
+  position:relative; scroll-margin-top:68px;
 }
-html.has-case-deck .case-deck-stage { position:sticky; top:68px; height:calc(100dvh - 68px); overflow:hidden; }
+html.has-case-deck:not(.has-case-stack) .case-deck { height:calc(100vh - 68px + var(--deck-track,2140px)); }
+html.has-case-deck .case-deck-stage { position:sticky; top:68px; height:calc(100vh - 68px); overflow:hidden; }
+html.has-case-deck .case-deck .project-showcase {
+  overflow:hidden; display:grid; grid-template:var(--deck-head) auto auto / minmax(0,1fr);
+  gap:var(--deck-gap); align-content:center; align-items:stretch;
+  padding:var(--deck-pad-top) calc(var(--pad,48px) + 48px) var(--deck-pad-bottom) var(--pad,48px);
+  background-color:var(--case-canvas,#0a0e0c);
+}
 /* Later projects lie above earlier ones, so going back slides the same way. */
 html.has-case-deck .case-deck-stage>.project-showcase {
-  position:absolute; inset:0; overflow:hidden; display:grid; grid-template:var(--deck-head) auto auto / minmax(0,1fr);
-  gap:var(--deck-gap); align-content:center; align-items:stretch;
-  padding:var(--deck-pad-top) calc(var(--pad,48px) + 48px) calc(var(--deck-pad-bottom) + 100dvh - 100svh) var(--pad,48px);
-  background-color:var(--case-canvas,#0a0e0c); pointer-events:none;
+  position:absolute; inset:0; pointer-events:none;
   transform:translateY(100%); transition:transform .56s cubic-bezier(.22,.72,.16,1);
 }
 html.has-case-deck .case-deck-stage>.project-showcase.is-current { transform:none; pointer-events:auto; }
@@ -290,7 +294,7 @@ html.has-case-deck .case-deck .conversion-case-copy blockquote { display:none; }
 }
 @media (max-width:900px) {
   html.has-case-deck .case-deck { --deck-head:46px; --deck-gap:16px; --deck-pad-top:16px; --deck-pad-bottom:82px; }
-  html.has-case-deck .case-deck-stage>.project-showcase { padding-inline:var(--pad,24px); }
+  html.has-case-deck .case-deck .project-showcase { padding-inline:var(--pad,24px); }
   html.has-case-deck .case-deck .conversion-case-head { gap:14px; justify-content:space-between; }
   html.has-case-deck .case-deck .case-logo-title img { width:auto; max-width:180px; max-height:46px; }
   html.has-case-deck .case-deck .case-order { max-width:132px; text-align:right; font-size:12px; line-height:1.4; }
@@ -311,9 +315,21 @@ html.has-case-deck .case-deck .conversion-case-copy blockquote { display:none; }
   .deck-dots { display:none; }
   .deck-controls { bottom:12px; }
 }
-/* A vertical swipe that starts on the stage belongs to the slideshow, but only
-   once the stage is pinned. Before and after that it scrolls the page. */
-html.is-case-deck-active:not(.is-zoomed) :is(.case-deck-stage,.case-deck-stage *) { touch-action:pan-x pinch-zoom; }
+/* Touch: the page scrolls by itself. Each card is as tall as the screen without
+   its toolbars, sticks under the header and gets covered by the next one; its
+   content stays in the part that is visible with the toolbars open. */
+html.has-case-stack { scroll-snap-type:y proximity; }
+html.is-between-cards { scroll-snap-type:y mandatory; }
+html.has-case-stack .case-deck { counter-reset:case; }
+html.has-case-stack .case-deck .project-showcase {
+  position:sticky; top:68px; height:100lvh; counter-increment:case;
+  padding-bottom:calc(var(--deck-pad-bottom) + 100lvh - 100svh + 68px);
+}
+html.has-case-stack .case-deck .project-showcase::after {
+  content:counter(case,decimal-leading-zero) " / " var(--deck-total,""); position:absolute; inset:auto var(--pad,24px) calc(100lvh - 100svh + 68px + 20px);
+  padding-top:14px; border-top:1px solid var(--case-line,rgba(255,255,255,.18)); color:inherit; font:600 13px/1.4 "Manrope",sans-serif; font-variant-numeric:tabular-nums;
+}
+.deck-stop { position:absolute; left:0; top:calc(var(--at)*100lvh); width:1px; height:1px; pointer-events:none; scroll-margin-top:68px; scroll-snap-align:start; scroll-snap-stop:always; }
 
 /* ── Services: each row points at a project that shows it ────── */
 .portfolio-home :is(.solution-path-list,.shopify-service-list) p>a.service-proof { display:block; width:fit-content; margin-top:4px; padding:6px 0; border:0; color:#d9dad3; font:600 14px/1.5 "Manrope",sans-serif; text-decoration:underline; text-decoration-color:rgba(var(--commerce-rgb),.6); text-decoration-thickness:1px; text-underline-offset:5px; }

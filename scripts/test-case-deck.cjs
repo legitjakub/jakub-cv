@@ -6,6 +6,7 @@ const path = require('node:path');
 
 const START = 1132, RUNWAY = 320, STEP = 300, LAST = 5, TRACK = 2 * RUNWAY + LAST * STEP;
 const stop = project => START + RUNWAY + project * STEP;
+const CARD = 760, card = project => START + project * CARD; // touch: one screen per project
 
 function page({ width = 1440, height = 900, reduced = false, touch = false } = {}) {
   const state = { width, height, reduced, touch, y: 0, deckTop:1200, time: 1000, hash: '#posedla' };
@@ -37,10 +38,10 @@ function page({ width = 1440, height = 900, reduced = false, touch = false } = {
     querySelectorAll(s) { return this.children.flatMap(c => [...(c.matches(s) ? [c] : []), ...c.querySelectorAll(s)]); }
     querySelector(s) { return this.querySelectorAll(s)[0] || null; }
     focus() { activeElement = this; }
-    getBoundingClientRect() { const top = state.deckTop - state.y; return { top, bottom:top + state.height - 68, height:state.height - 68, width:state.width }; }
+    getBoundingClientRect() { const place = state.touch && this.classes.has('project-showcase') ? this.parentElement.children.indexOf(this) : -1; const top = place < 0 ? state.deckTop - state.y : Math.max(68, state.deckTop + place * CARD - state.y); return { top, bottom:top + state.height - 68, height:state.height - 68, width:state.width }; }
     get scrollHeight() { return 500; }
     get clientHeight() { return state.height - 68; }
-    get offsetHeight() { return this.classes.has('project-gallery') ? 260 : this.classes.has('deck-probe') ? state.height : this.clientHeight; }
+    get offsetHeight() { return this.classes.has('project-gallery') ? 260 : this.classes.has('deck-probe') ? state.height : this.classes.has('project-showcase') ? CARD : this.clientHeight; }
     scrollIntoView() { state.y = 1132; }
     set innerHTML(html) {
       this.children = [];
@@ -77,18 +78,14 @@ function page({ width = 1440, height = 900, reduced = false, touch = false } = {
   const event = (target,fields) => ({target,defaultPrevented:false,cancelable:true,preventDefault() { this.defaultPrevented = true; },...fields});
   return {
     slides, deck, root, state,
+    get listeners() { return Object.keys(window.handlers); },
     at(project) { state.y = stop(project); state.time += 1000; window.emit('scroll',{}); state.time += 1000; },
     scrollEvent() { window.emit('scroll',{}); },
     get current() { return slides.findIndex(s => s.classList.contains('is-current')); },
     wheel(y, gap = 200, fields = {}) { state.time += gap; const e = event(deck,{deltaY:y,deltaX:0,deltaMode:0,timeStamp:state.time,...fields}); window.emit('wheel',e); if (!e.defaultPrevented) state.y += y; window.emit('scroll',{}); return e; },
     key(key,fields = {}) { const e = event(body,{key,...fields}); window.emit('keydown',e); return e; },
-    touch(dy,dx = 0,steps = 5) {
-      const at = k => ({touches:[{clientX:150+dx*k/steps,clientY:400-dy*k/steps}]});
-      window.emit('touchstart',event(deck.querySelector('.case-deck-stage') || deck,at(0)));
-      const moves = Array.from({length:steps},(_,k) => { state.time += 16; const e = event(deck,at(k+1)); window.emit('touchmove',e); return e; });
-      window.emit('touchend',event(deck,{touches:[]}));
-      return moves;
-    },
+    // Touch: the browser scrolls, the page only hears about it.
+    pan(y) { state.time += 16; state.y = y; window.emit('scroll',{}); },
     // A trackpad swipe: fingers speed up, then momentum dies down for a second or so.
     flick(peak,dir = 1) {
       const sizes = [.3,.5,.75,1].map(k => peak*k); for (let d = peak*.95; d > 1; d *= .95) sizes.push(d);
@@ -140,16 +137,28 @@ test('zooming and sideways movement are left to the browser', () => {
   assert.equal(p.wheel(10,200,{deltaX:80}).defaultPrevented,false);
   assert.equal(p.current,1);
 });
-test('one finger swipe moves one project, a sideways one none, and nothing is cancelled', () => {
-  const p=page({width:390,height:760,touch:true});p.at(0);
-  assert.ok(p.touch(260).every(e=>!e.defaultPrevented));assert.equal(p.current,1);
-  p.state.time+=600;p.touch(420);assert.equal(p.current,2);
-  p.state.time+=600;p.touch(-150);assert.equal(p.current,1);
-  p.state.time+=600;p.touch(10,160);assert.equal(p.current,1);
-  p.state.time+=600;p.touch(12);assert.equal(p.current,1);
+test('on touch the browser scrolls and the script never moves the page', () => {
+  const p=page({width:390,height:664,touch:true});
+  p.pan(START-300);assert.equal(p.current,0);assert.equal(p.root.classList.contains('is-case-deck-active'),false);
+  for(let i=0;i<6;i++){p.pan(card(i));assert.equal(p.current,i);assert.equal(p.state.y,card(i))}
+  p.pan(card(3)-300);assert.equal(p.current,3);p.pan(card(3)-460);assert.equal(p.current,2);
+  assert.equal(p.state.y,card(3)-460);
+  assert.equal(p.listeners.some(type=>type.startsWith('touch')),false);
 });
-test('the address bar of a phone neither moves nor rebuilds the deck', () => {
-  const p=page({width:390,height:664,touch:true});p.at(3);const y=p.state.y;
+test('on touch a card settles between projects and lets go at the ends', () => {
+  const p=page({width:390,height:664,touch:true});const settles=()=>p.root.classList.contains('is-between-cards');
+  p.pan(card(0));assert.equal(settles(),false);p.pan(card(0)+200);assert.equal(settles(),true);
+  p.pan(card(5));assert.equal(settles(),false);p.pan(card(5)+200);assert.equal(settles(),false);
+});
+test('on touch every card stays reachable and only covered clips stop', () => {
+  const p=page({width:390,height:664,touch:true});p.pan(card(2));
+  assert.ok(p.slides.every(s=>!s.inert&&s.getAttribute('aria-hidden')===null));
+  assert.equal(p.deck.querySelectorAll('.deck-stop').length,6);assert.equal(p.deck.querySelector('.case-deck-stage'),null);
+  const clip=i=>p.slides[i].querySelector('video');clip(3).play();clip(1).play();
+  assert.equal(clip(2).paused,false);assert.equal(clip(3).paused,false);assert.equal(clip(1).paused,true);
+});
+test('the address bar of a phone neither moves nor rebuilds the cards', () => {
+  const p=page({width:390,height:664,touch:true});p.pan(card(3));const y=p.state.y;
   p.addressBar(760);assert.equal(p.current,3);assert.equal(p.state.y,y);p.addressBar(664);assert.equal(p.current,3);assert.equal(p.state.y,y);
 });
 test('keys move one project and leave the deck at its ends', () => {
@@ -165,6 +174,7 @@ test('dragging the scrollbar still selects the matching project', () => {
   const p=page();for(let i=0;i<6;i++){p.state.time+=400;p.state.y=stop(i)+90;p.scrollEvent();assert.equal(p.current,i)}
 });
 test('deep links open the corresponding project and make it accessible', () => {
+  const t=page({width:390,height:664,touch:true});t.goHash('peaceofalm');assert.equal(t.current,4);assert.equal(t.state.y,card(4));
   const p=page();p.goHash('peaceofalm');assert.equal(p.current,4);
   assert.equal(p.slides[4].inert,false);assert.ok(p.slides.filter((_,i)=>i!==4).every(s=>s.inert));
 });
@@ -175,4 +185,5 @@ test('a manually paused video stays paused after moving away and back', () => {
 test('reduced motion and short viewports retain the ordinary list', () => {
   const p=page({reduced:true});assert.equal(p.current,-1);
   const q=page();q.resize(390,500);assert.equal(q.current,-1);assert.ok(q.slides.every(s=>!s.inert));
+  const r=page({width:390,height:500,touch:true});assert.equal(r.current,-1);assert.equal(r.root.classList.contains('has-case-stack'),false);
 });
